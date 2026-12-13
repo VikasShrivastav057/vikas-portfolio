@@ -40,21 +40,23 @@ export default function Resume() {
                         </h4>
                         <p className="text-brand-600">{job.company}</p>
                       </div>
-                      <span className="mt-1 text-sm font-medium text-slate-400 sm:mt-0">
+                      <span className="mt-1 text-sm font-medium text-slate-400 sm:mt-0 sm:shrink-0 sm:whitespace-nowrap">
                         {job.period}
                       </span>
                     </div>
-                    <ul className="mt-4 space-y-2">
-                      {job.highlights.map((highlight) => (
-                        <li
-                          key={highlight}
-                          className="flex items-start gap-2 text-sm text-slate-600"
-                        >
-                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand-400" />
-                          {highlight}
-                        </li>
-                      ))}
-                    </ul>
+                    {job.highlights.length > 0 && (
+                      <ul className="mt-4 space-y-2">
+                        {job.highlights.map((highlight) => (
+                          <li
+                            key={highlight}
+                            className="flex items-start gap-2 text-sm text-slate-600"
+                          >
+                            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand-400" />
+                            {highlight}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </div>
               ))}

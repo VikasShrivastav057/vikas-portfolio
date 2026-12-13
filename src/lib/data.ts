@@ -54,7 +54,7 @@ export const experience = [
   {
     role: "Requirement Analyst & Lead Technical Recruiter",
     company: "Global Touchpoints Inc",
-    period: "2024 — Present",
+    period: "Feb 2024 – Present",
     highlights: [
       "Meet with clients to understand their business needs, project goals, and expectations for technical roles.",
       "Discuss requirements with clients and project teams to clarify responsibilities, required skills, and which qualifications are essential.",
@@ -64,13 +64,25 @@ export const experience = [
   },
   {
     role: "Technical Recruiter",
-    company: "Vaspire Technologies.",
-    period: "2022-2024",
+    company: "Vaspire Technologies",
+    period: "Mar 2021 – Nov 2023",
     highlights: [
       "Recruited candidates across technical skills and roles.",
       "Managed the candidate's database and interview process",
       "Managed the candidate's onboarding and training process",
     ],
+  },
+  {
+    role: "US IT Recruiter",
+    company: "IDC Technologies Solution Pvt Ltd",
+    period: "Sep 2020 – Feb 2021",
+    highlights: [],
+  },
+  {
+    role: "US IT Recruiter",
+    company: "Mamsys",
+    period: "Oct 2018 – Aug 2020",
+    highlights: [],
   },
 ];
 
