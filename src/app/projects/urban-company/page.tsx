@@ -47,7 +47,7 @@ export default function UrbanCompanyCase() {
             <ol className="study-flow" aria-label="KPI tree funnel">
               <li>Customer returns</li><li>Starts a booking</li><li>Confirms a slot</li><li>Completes service</li>
             </ol>
-            <p>I treated another genuine service need as context for reading the funnel. At each stage I tracked the share moving forward, from app revisit and booking initiation through confirmation and completion.</p>
+            <p>The brief estimated that repeat customers generated about 84% of net transaction value. I treated another genuine service need as context for reading the funnel. At each stage I tracked the share moving forward, from app revisit and booking initiation through confirmation and completion.</p>
           </StudySection>
 
           <StudySection id="discovery" title="What 1,500 reviews revealed">
@@ -59,7 +59,7 @@ export default function UrbanCompanyCase() {
             </dl>
             <p>These are the most frequent issue tags in the saved analysis. Public reviews overrepresent people motivated to post and miss many customers who quietly leave. To investigate selection friction and genuine repeat needs, I looked at customer interviews and survey responses.</p>
             <p>The original blind review agreed on 16 of 19 comparable items. The corrected labels matched all 20 after review. The corrected comparison includes manual amendments.</p>
-            <StudyLinks links={[{ label: "Open Discovery Engine", href: urban.engine }, { label: "Read AI evidence log", href: "https://docs.google.com/document/d/17-HVXmyvXwuekV2piDs1h-dy3K78iCW3nfiN9gA/edit" }]} />
+            <StudyLinks links={[{ label: "Open Discovery Engine", href: urban.engine }, { label: "Read AI evidence log", href: "https://github.com/VikasShrivastav057/urban-company-discovery-studio/blob/main/AI_EVIDENCE_LOG.md" }]} />
           </StudySection>
 
           <StudySection id="research" title="When a local provider feels easier">
@@ -94,7 +94,7 @@ export default function UrbanCompanyCase() {
               <figure><Image src="/work/urban-company-search.jpg" alt="Six home-service categories in an earlier Help Me Choose prototype" width={848} height={391} sizes="(min-width: 920px) 440px, 90vw" /><figcaption>Service discovery · Earlier prototype</figcaption></figure>
               <figure><Image src="/work/urban-company-results.jpg" alt="Earlier prototype result for a wash basin leak, showing a starting-price example and an official listing link" width={445} height={306} sizes="(min-width: 920px) 310px, 90vw" /><figcaption>Example result · Earlier prototype</figcaption></figure>
             </div>
-            <p>Booking previews use simulated payment and hand off to the official Urban Company site for any real booking.</p>
+            <p>The booking preview lets users choose a preferred date and time and see a simulated payment step. The journey hands off to the official Urban Company site for any real booking.</p>
           </StudySection>
 
           <StudySection id="testing" title="What changed after testing">
@@ -105,7 +105,11 @@ export default function UrbanCompanyCase() {
 
           <StudySection id="measurement" title="How I would measure impact">
             <p>Run a randomized comparison against manual browsing for eligible returning users, then follow both cohorts for the full 90 days. The proposed success target is a 10% relative increase in repeat completions. Retention impact remains unmeasured.</p>
-            <p>Leading indicators include correct recommendations, appropriate choices and median time to choose. Guardrails track unnecessary recommendations, unsupported factual claims and whether the assistant clarifies or abstains appropriately. Keep manual browsing available and direct customers to current official details.</p>
+            <p>The thresholds below are proposed evaluation targets. Keep manual browsing available and direct customers to current official details.</p>
+            <ul className="study-list">
+              <li><strong>Leading indicators.</strong> At least 90% correct recommendations and 85% appropriate selections, with median time to choose 30% lower than manual search.</li>
+              <li><strong>AI guardrails.</strong> At least 95% correct next actions, at most 5% unnecessary recommendations, and zero unsupported factual claims in the audit.</li>
+            </ul>
           </StudySection>
 
           <StudySection id="materials" title="Project materials">

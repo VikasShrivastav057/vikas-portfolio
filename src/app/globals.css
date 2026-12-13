@@ -632,6 +632,7 @@ body {
 }
 
 @media (max-width: 480px) {
+  .project-signals { gap: .7rem 1rem; }
   .study-facts { grid-template-columns: 1fr; gap: .7rem; }
   .study-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .study-screens { grid-template-columns: 1fr; }
