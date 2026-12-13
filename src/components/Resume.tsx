@@ -41,7 +41,7 @@ export default function Resume() {
                         </h4>
                         <p className="text-brand-600">{job.company}</p>
                       </div>
-                      <span className="mt-1 text-sm font-medium text-slate-400 sm:mt-0 sm:shrink-0 sm:whitespace-nowrap">
+                      <span className="mt-1 text-sm font-medium text-slate-600 sm:mt-0 sm:shrink-0 sm:whitespace-nowrap">
                         {job.period}
                       </span>
                     </div>
@@ -77,7 +77,7 @@ export default function Resume() {
                 >
                   <p className="font-semibold text-slate-900">{edu.degree}</p>
                   <p className="mt-1 text-brand-600">{edu.school}</p>
-                  <p className="mt-2 text-sm text-slate-400">{edu.year}</p>
+                  <p className="mt-2 text-sm text-slate-600">{edu.year}</p>
                 </div>
               ))}
             </div>
