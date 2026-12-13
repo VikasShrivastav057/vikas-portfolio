@@ -30,8 +30,8 @@ export default function Projects() {
           </figure>
         </article>
 
-        <div className="fellowship-grid">
-          <article className="fellowship-card">
+        <div className="project-grid">
+          <article className="project-card">
             <p className="portfolio-kicker">NextLeap · Milestone 4</p>
             <h3>MF Facts</h3>
             <p>A facts-only mutual fund assistant for a Groww concept. It answers questions about three HDFC schemes using official source excerpts and dated citations.</p>
@@ -41,7 +41,7 @@ export default function Projects() {
               <a className="portfolio-text-link" href={mutualFunds.repo}>GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article className="fellowship-card">
+          <article className="project-card">
             <p className="portfolio-kicker">NextLeap · Milestones 1–3</p>
             <h3>ChatGPT Voice Input</h3>
             <p>Market research, user segmentation, and wireframes for a voice-input flow that gives mobile users more control over transcription corrections.</p>
@@ -50,6 +50,30 @@ export default function Projects() {
             </div>
           </article>
         </div>
+
+        <section className="mt-12" aria-labelledby="independent-projects-title">
+          <div className="work-heading">
+            <h3 id="independent-projects-title">Independent projects</h3>
+          </div>
+          <div className="project-grid">
+            <article className="project-card">
+              <h4>TalentRank AI</h4>
+              <p>Recruiters upload résumés and select a job description. TalentRank AI gives each résumé a match percentage, explains which requirements are met or missing, and suggests other suitable roles.</p>
+              <div className="portfolio-actions">
+                <a className="portfolio-text-link" href="https://github.com/VikasShrivastav057/Talentrank-ai" aria-label="TalentRank AI on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+                <a className="portfolio-text-link" href="https://talentrank-ai.vikas057.chatgpt.site/">Recruiter sign-in <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+            <article className="project-card">
+              <h4>PM Learning Lab</h4>
+              <p>A self-paced course with 52 lessons and seven case studies covering product management, SQL, and project delivery.</p>
+              <div className="portfolio-actions">
+                <a className="portfolio-text-link" href="https://github.com/VikasShrivastav057/Product-Management" aria-label="Product Management on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+                <a className="portfolio-text-link" href="https://product-management-blush-psi.vercel.app/">Open course <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
   );

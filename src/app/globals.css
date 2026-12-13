@@ -243,7 +243,7 @@ body {
   margin-bottom: 1.45rem;
 }
 
-.work-heading h2 {
+.work-heading :is(h2, h3) {
   font-family: var(--serif);
   font-size: clamp(1.9rem, 4vw, 3rem);
   letter-spacing: -.045em;
@@ -272,7 +272,7 @@ body {
 }
 
 .featured-copy h3,
-.fellowship-card h3 {
+.project-card :is(h3, h4) {
   margin: .75rem 0;
   font-family: var(--serif);
   font-size: clamp(2.25rem, 4.1vw, 3.75rem);
@@ -338,14 +338,14 @@ body {
   box-shadow: 0 12px 30px #172d2114;
 }
 
-.fellowship-grid {
+.project-grid {
   display: grid;
   gap: 1rem;
   margin-top: 1rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.fellowship-card {
+.project-card {
   display: flex;
   align-items: flex-start;
   flex-direction: column;
@@ -355,16 +355,16 @@ body {
   background: var(--surface);
 }
 
-.fellowship-card h3 {
+.project-card :is(h3, h4) {
   font-size: clamp(1.9rem, 3.5vw, 2.85rem);
 }
 
-.fellowship-card > p:not(.portfolio-kicker) {
+.project-card > p:not(.portfolio-kicker) {
   color: var(--muted);
   line-height: 1.65;
 }
 
-.fellowship-card .portfolio-actions {
+.project-card .portfolio-actions {
   margin-top: auto;
   padding-top: 1.25rem;
 }
@@ -597,7 +597,7 @@ body {
   .nav-links.is-open { display: flex; }
   .nav-links a { display: block; padding: .75rem .5rem; }
   .portfolio-hero, .study-intro { padding-inline: 1rem; }
-  .hero-inner, .featured-project, .fellowship-grid, .study-grid { grid-template-columns: 1fr; }
+  .hero-inner, .featured-project, .project-grid, .study-grid { grid-template-columns: 1fr; }
   .hero-intro { border-left: 0; border-top: 1px solid #557067; padding: 1.25rem 0 0; }
   .featured-media { border-left: 0; border-top: 1px solid #cfd9c2; }
   .study-grid { gap: 0; padding-inline: 1rem; }
