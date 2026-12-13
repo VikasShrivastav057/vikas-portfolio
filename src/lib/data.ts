@@ -1,18 +1,16 @@
 export const siteConfig = {
-  name: "Vikas",
-  title: "AI Product Manager",
+  name: "Vikas Shrivastav",
+  title: "Product Management Portfolio",
   email: "vikas.shrivastav524@gmail.com",
   linkedin: "https://www.linkedin.com/in/vikas057/",
-  github: "https://github.com/vikas",
+  github: "https://github.com/VikasShrivastav057",
   location: "Faridabad, Haryana",
 };
 
 export const navLinks = [
-  { href: "/#home", label: "Home" },
+  { href: "/#projects", label: "Work" },
   { href: "/#about", label: "About" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#skills", label: "Skills" },
-  { href: "/#resume", label: "Resume" },
+  { href: "/#resume", label: "Experience" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -20,21 +18,21 @@ export const projects = [
   {
     title: "Swiggy Product Improvement",
     description:
-      "Created a product roadmap for the AI food recommendation feature for Swiggy",
+      "A roadmap for food recommendations that help customers decide what to order.",
     tags: ["LLMs", "Product Strategy", "0→1"],
     slug: "swiggy",
   },
   {
     title: "Smart Bank Software",
     description:
-      "Created an AI chatbot which helps the smartbank customer to get a resolution faster than waiting time to talk to customer which also help bank to manage the volume of calls",
+      "A chatbot concept for handling common support questions and reducing call queues.",
     tags: ["ML", "Search", "Growth"],
     slug: "smart-bank",
   },
   {
     title: "AI-Powered Onboarding Flow",
     description:
-      "Designed and launched personalized onboarding using recommendation models, cutting time-to-value from 14 days to 5 days.",
+      "A personalized onboarding concept that guides new users toward the setup steps they need.",
     tags: ["Personalization", "UX", "Retention"],
     slug: "ai-onboarding",
   },
@@ -79,12 +77,12 @@ export const skillCategories = [
 export const experience = [
   {
     role: "Lead Technical Recruiter",
-    company: "Gloabl Touchpoints Inc",
+    company: "Global Touchpoints Inc",
     period: "2024 — Present",
     highlights: [
-      "Working on inhouse projects and helping the team to get the best candidates for the projects",
-      "Interacting with the project team directly to understand the requirements and to get the best candidates for the projects",
-      "Taking the interview of the candidates and selecting the best candidates for the projects",
+      "Support hiring for in-house projects and match candidates to team needs.",
+      "Work directly with project teams to clarify requirements and skills.",
+      "Interview candidates and assess their fit against project requirements.",
     ],
   },
   {
@@ -92,7 +90,7 @@ export const experience = [
     company: "Vaspire Technologies.",
     period: "2022-2024",
     highlights: [
-      "Recruiter candidate's for different skills and roles",
+      "Recruited candidates across technical skills and roles.",
       "Managed the candidate's database and interview process",
       "Managed the candidate's onboarding and training process",
     ],
@@ -101,7 +99,7 @@ export const experience = [
 
 export const education = [
   {
-    degree: "Bachelors in Commerc with Computer's",
+    degree: "Bachelor of Commerce with Computers",
     school: "IGNOU",
     year: "2025",
   },
