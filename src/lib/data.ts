@@ -52,13 +52,14 @@ export const skillCategories = [
 
 export const experience = [
   {
-    role: "Lead Technical Recruiter",
+    role: "Requirement Analyst & Lead Technical Recruiter",
     company: "Global Touchpoints Inc",
     period: "2024 — Present",
     highlights: [
-      "Support hiring for in-house projects and match candidates to team needs.",
-      "Work directly with project teams to clarify requirements and skills.",
-      "Interview candidates and assess their fit against project requirements.",
+      "Meet with clients to understand their business needs, project goals, and expectations for technical roles.",
+      "Discuss requirements with clients and project teams to clarify responsibilities, required skills, and which qualifications are essential.",
+      "Translate those discussions into role requirements and screening criteria, and follow up with stakeholders when requirements change.",
+      "Lead technical recruiting for in-house projects and interview candidates against the agreed requirements.",
     ],
   },
   {
