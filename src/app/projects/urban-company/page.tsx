@@ -57,7 +57,7 @@ export default function UrbanCompanyCase() {
               <div><dt>Availability</dt><dd>168</dd></div>
               <div><dt>Service quality</dt><dd>127</dd></div>
             </dl>
-            <p>These are the most frequent issue tags in the saved analysis. Public reviews overrepresent people motivated to post and miss many customers who quietly leave. To investigate selection friction and genuine repeat needs, I looked at customer interviews and survey responses.</p>
+            <p>These counts include both primary and secondary issue tags in the saved analysis. Public reviews overrepresent people motivated to post and miss many customers who quietly leave. To investigate selection friction and genuine repeat needs, I looked at customer interviews and survey responses.</p>
             <p>The original blind review agreed on 16 of 19 comparable items. The corrected labels matched all 20 after review. The corrected comparison includes manual amendments.</p>
             <StudyLinks links={[{ label: "Open Discovery Engine", href: urban.engine }, { label: "Read AI evidence log", href: "https://github.com/VikasShrivastav057/urban-company-discovery-studio/blob/main/AI_EVIDENCE_LOG.md" }]} />
           </StudySection>
@@ -100,7 +100,7 @@ export default function UrbanCompanyCase() {
           <StudySection id="testing" title="What changed after testing">
             <p>Across seven researcher-reported participants, six initially received a suitable match and all seven received one in their latest session. Three participants aligned with the primary target segment. The sessions spanned prototype versions.</p>
             <p>After a washing-machine repair request failed to match, I improved repair routing and retested the task. Other changes included clearer package scope, clarification for ambiguous queries, and checkout fixes. The deck records 9 of 9 targeted technical checks for v2.9.5. That check applies to the tested build.</p>
-            <StudyLinks links={[{ label: "View v2.9.5 acceptance run", href: "https://agent.tinyfish.ai/runs/42c74c28-4d33-4454-bd8d-8a904eea29f3" }, { label: "Read research and retest notes", href: urban.research }]} />
+            <StudyLinks links={[{ label: "Read the technical QA summary", href: "https://github.com/VikasShrivastav057/urban-company-discovery-studio/blob/main/AI_EVIDENCE_LOG.md#final-release-regression-audit--13-december-2026" }, { label: "Read research and retest notes", href: urban.research }]} />
           </StudySection>
 
           <StudySection id="measurement" title="How I would measure impact">
