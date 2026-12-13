@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/lib/data";
 import { mutualFunds, urban, voice } from "@/lib/nextleap";
 
 export default function Projects() {
@@ -50,17 +49,6 @@ export default function Projects() {
               <Link className="portfolio-text-link" href={voice.href}>Read case study and milestone PDFs <span aria-hidden="true">↗</span></Link>
             </div>
           </article>
-        </div>
-
-        <h3 className="other-work-title">More product concepts</h3>
-        <div className="other-work-grid">
-          {projects.map((project) => (
-            <article className="other-work-card" key={project.slug}>
-              <h4>{project.title}</h4>
-              <p>{project.description}</p>
-              <Link className="portfolio-text-link" href={"/projects/" + project.slug}>Read concept <span aria-hidden="true">↗</span></Link>
-            </article>
-          ))}
         </div>
       </div>
     </section>

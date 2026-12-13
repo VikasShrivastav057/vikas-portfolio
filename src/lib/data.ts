@@ -14,30 +14,6 @@ export const navLinks = [
   { href: "/#contact", label: "Contact" },
 ];
 
-export const projects = [
-  {
-    title: "Swiggy Product Improvement",
-    description:
-      "A roadmap for food recommendations that help customers decide what to order.",
-    tags: ["LLMs", "Product Strategy", "0→1"],
-    slug: "swiggy",
-  },
-  {
-    title: "Smart Bank Software",
-    description:
-      "A chatbot concept for handling common support questions and reducing call queues.",
-    tags: ["ML", "Search", "Growth"],
-    slug: "smart-bank",
-  },
-  {
-    title: "AI-Powered Onboarding Flow",
-    description:
-      "A personalized onboarding concept that guides new users toward the setup steps they need.",
-    tags: ["Personalization", "UX", "Retention"],
-    slug: "ai-onboarding",
-  },
-];
-
 export const skillCategories = [
   {
     title: "Product Management",

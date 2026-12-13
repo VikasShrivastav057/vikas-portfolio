@@ -243,8 +243,7 @@ body {
   margin-bottom: 1.45rem;
 }
 
-.work-heading h2,
-.other-work-title {
+.work-heading h2 {
   font-family: var(--serif);
   font-size: clamp(1.9rem, 4vw, 3rem);
   letter-spacing: -.045em;
@@ -339,19 +338,14 @@ body {
   box-shadow: 0 12px 30px #172d2114;
 }
 
-.fellowship-grid,
-.other-work-grid {
+.fellowship-grid {
   display: grid;
   gap: 1rem;
-}
-
-.fellowship-grid {
   margin-top: 1rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.fellowship-card,
-.other-work-card {
+.fellowship-card {
   display: flex;
   align-items: flex-start;
   flex-direction: column;
@@ -365,8 +359,7 @@ body {
   font-size: clamp(1.9rem, 3.5vw, 2.85rem);
 }
 
-.fellowship-card > p:not(.portfolio-kicker),
-.other-work-card > p {
+.fellowship-card > p:not(.portfolio-kicker) {
   color: var(--muted);
   line-height: 1.65;
 }
@@ -376,25 +369,6 @@ body {
   padding-top: 1.25rem;
 }
 
-.other-work-title {
-  margin: 2.65rem 0 1rem;
-  font-size: clamp(1.65rem, 3vw, 2.15rem);
-}
-
-.other-work-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.other-work-card h4 {
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.other-work-card p {
-  margin: .6rem 0 .95rem;
-  font-size: .925rem;
-  flex: 1;
-}
 
 .study-intro {
   background: #eaf0df;
@@ -623,7 +597,7 @@ body {
   .nav-links.is-open { display: flex; }
   .nav-links a { display: block; padding: .75rem .5rem; }
   .portfolio-hero, .study-intro { padding-inline: 1rem; }
-  .hero-inner, .featured-project, .fellowship-grid, .other-work-grid, .study-grid { grid-template-columns: 1fr; }
+  .hero-inner, .featured-project, .fellowship-grid, .study-grid { grid-template-columns: 1fr; }
   .hero-intro { border-left: 0; border-top: 1px solid #557067; padding: 1.25rem 0 0; }
   .featured-media { border-left: 0; border-top: 1px solid #cfd9c2; }
   .study-grid { gap: 0; padding-inline: 1rem; }
