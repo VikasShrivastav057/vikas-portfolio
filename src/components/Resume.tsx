@@ -1,4 +1,4 @@
-import { education, experience, siteConfig } from "@/lib/data";
+import { certifications, education, experience, siteConfig } from "@/lib/data";
 
 export default function Resume() {
   return (
@@ -78,17 +78,39 @@ export default function Resume() {
                 </div>
               ))}
             </div>
-
-            <div className="mt-8 rounded-xl border border-brand-100 bg-brand-50 p-6">
-              <h4 className="font-semibold text-brand-900">Certifications</h4>
-              <ul className="mt-3 space-y-2 text-sm text-brand-800">
-                <li>Certified Business Analyst Fundamental from Coursera</li>
-                <li>Certified Business Analyst from ScrumStudy</li>
-                <li>Certified AI Business Professional from HP</li>
-              </ul>
-            </div>
           </div>
         </div>
+
+        <section
+          id="certifications"
+          aria-labelledby="certifications-title"
+          className="mt-14 scroll-mt-24"
+        >
+          <h3 id="certifications-title" className="text-lg font-semibold text-slate-900">
+            Certifications
+          </h3>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {certifications.map((certificate) => (
+              <li key={certificate.file}>
+                <a
+                  href={`/certificates/${certificate.file}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-full items-start justify-between gap-4 rounded-xl border border-brand-100 bg-white p-4 shadow-sm transition-colors hover:border-brand-400 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                >
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-slate-900">{certificate.title}</span>
+                    <span className="mt-1 block text-sm text-brand-700">{certificate.issuer}</span>
+                  </span>
+                  <span aria-hidden="true" className="shrink-0 text-xs font-semibold text-brand-700">
+                    PDF ↗
+                  </span>
+                  <span className="sr-only"> (PDF, opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </section>
   );
