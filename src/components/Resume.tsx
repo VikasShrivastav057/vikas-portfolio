@@ -15,10 +15,11 @@ export default function Resume() {
             </p>
           </div>
           <a
-            href={"mailto:" + siteConfig.email + "?subject=Resume%20request"}
+            href={siteConfig.resumePath}
+            download={siteConfig.resumeFilename}
             className="inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-brand-600 px-6 py-3 text-sm font-semibold text-brand-600 transition-all hover:bg-brand-600 hover:text-white"
           >
-            Request my résumé
+            Download my résumé
           </a>
         </div>
 

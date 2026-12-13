@@ -7,9 +7,15 @@ export default function Contact() {
         <h2 className="section-title">Get in touch</h2>
         <p className="section-subtitle">I’m open to discussing product management and business analysis opportunities.</p>
         <div className="portfolio-actions">
-          <a className="portfolio-button button-dark" href={"mailto:" + siteConfig.email}>Email me <span aria-hidden="true">↗</span></a>
-          <a className="portfolio-text-link" href={siteConfig.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
-          <a className="portfolio-text-link" href={siteConfig.github}>GitHub <span aria-hidden="true">↗</span></a>
+          <a className="portfolio-button button-dark" href={`mailto:${siteConfig.email}`} aria-label={`Email ${siteConfig.email}`}>
+            {siteConfig.email}
+          </a>
+          <a className="portfolio-text-link" href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+          <a className="portfolio-text-link" href={siteConfig.github} target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>
