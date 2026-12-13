@@ -13,7 +13,7 @@ export default function Footer() {
               <span className="text-brand-500">.</span>
             </p>
             <p className="mt-1 text-sm text-slate-500">
-              AI Product Manager · Building the future of intelligent products
+              Product Management Portfolio
             </p>
           </div>
 

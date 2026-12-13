@@ -8,15 +8,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Vikas Shrivastav | AI Product Manager",
-  description:
-    "Portfolio of Vikas — AI Product Manager building intelligent products that drive measurable business impact.",
-  keywords: [
-    "AI Product Manager",
-    "Product Management",
-    "Machine Learning",
-    "Portfolio",
-  ],
+  title: {
+    default: "Vikas Shrivastav | Product Management Portfolio",
+    template: "%s | Vikas Shrivastav",
+  },
+  description: "Product portfolio of Vikas Shrivastav, featuring NextLeap case studies in consumer growth, AI discovery, service selection, and grounded answers.",
 };
 
 export default function RootLayout({

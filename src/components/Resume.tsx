@@ -1,4 +1,4 @@
-import { education, experience } from "@/lib/data";
+import { education, experience, siteConfig } from "@/lib/data";
 
 export default function Resume() {
   return (
@@ -11,27 +11,14 @@ export default function Resume() {
             </p>
             <h2 className="section-title mt-2">Experience & Education</h2>
             <p className="section-subtitle">
-              My professional journey building AI products at scale.
+              Technical recruiting, stakeholder collaboration, and requirements gathering.
             </p>
           </div>
           <a
-            href="#"
+            href={"mailto:" + siteConfig.email + "?subject=Resume%20request"}
             className="inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-brand-600 px-6 py-3 text-sm font-semibold text-brand-600 transition-all hover:bg-brand-600 hover:text-white"
           >
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
-              />
-            </svg>
-            Download PDF
+            Request my résumé
           </a>
         </div>
 
@@ -95,7 +82,7 @@ export default function Resume() {
             <div className="mt-8 rounded-xl border border-brand-100 bg-brand-50 p-6">
               <h4 className="font-semibold text-brand-900">Certifications</h4>
               <ul className="mt-3 space-y-2 text-sm text-brand-800">
-                <li>Certified Business Analyst Fundamental from Cousera</li>
+                <li>Certified Business Analyst Fundamental from Coursera</li>
                 <li>Certified Business Analyst from ScrumStudy</li>
                 <li>Certified AI Business Professional from HP</li>
               </ul>

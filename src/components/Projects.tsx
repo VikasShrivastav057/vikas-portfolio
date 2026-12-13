@@ -1,67 +1,64 @@
+import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/lib/data";
+import { mutualFunds, urban, voice } from "@/lib/nextleap";
 
 export default function Projects() {
   return (
-    <section id="projects" className="section-padding">
+    <section id="projects" className="portfolio-work section-padding">
       <div className="section-container">
-        <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand-600">
-            Portfolio
-          </p>
-          <h2 className="section-title mt-2">Featured Projects</h2>
-          <p className="section-subtitle mx-auto">
-            A selection of AI products I&apos;ve led from concept to launch,
-            driving measurable impact for users and businesses.
-          </p>
+        <div className="work-heading">
+          <h2>Selected work</h2>
+          <p>NextLeap Product Manager Fellowship</p>
         </div>
-        <div className="mt-14 grid gap-6 sm:grid-cols-2">
-          {projects.map((project, index) => (
-            <article
-              key={project.title}
-              className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-brand-200 hover:shadow-lg"
-            >
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-100 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-white">
-                <span className="text-lg font-bold">{String(index + 1).padStart(2, "0")}</span>
-              </div>
+        <article className="featured-project">
+          <div className="featured-copy">
+            <p className="portfolio-kicker">Graduation project · Consumer growth</p>
+            <h3>Urban Company<br /><em>Help Me Choose</em></h3>
+            <p>How might Urban Company help customers choose the right home service when they need to book again?</p>
+            <dl className="project-signals">
+              <div><dt>Public reviews analyzed</dt><dd>1,500</dd></div>
+              <div><dt>Repeat completion window</dt><dd>90 days</dd></div>
+            </dl>
+            <div className="portfolio-actions">
+              <Link className="portfolio-button button-dark" href={urban.href}>Read case study <span aria-hidden="true">↗</span></Link>
+              <a className="portfolio-text-link" href={urban.demo}>Try the demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure className="featured-media">
+            <Image src="/work/urban-company-search.jpg" alt="Help Me Choose prototype service tiles for salon, AC repair, home cleaning, appliances, plumbing and pest control" width={848} height={391} sizes="(min-width: 900px) 540px, 92vw" priority />
+            <figcaption>Help Me Choose · Prototype service discovery</figcaption>
+          </figure>
+        </article>
 
-              <h3 className="text-xl font-semibold text-slate-900">
-                {project.title}
-              </h3>
-              <p className="mt-3 flex-1 text-slate-600 leading-relaxed">
-                {project.description}
-              </p>
+        <div className="fellowship-grid">
+          <article className="fellowship-card">
+            <p className="portfolio-kicker">NextLeap · Milestone 4</p>
+            <h3>MF Facts</h3>
+            <p>A facts-only mutual fund assistant for a Groww concept. It answers questions about three HDFC schemes using official source excerpts and dated citations.</p>
+            <div className="portfolio-actions">
+              <Link className="portfolio-text-link" href={mutualFunds.href}>Read case study <span aria-hidden="true">↗</span></Link>
+              <a className="portfolio-text-link" href={mutualFunds.demo}>Open demo <span aria-hidden="true">↗</span></a>
+              <a className="portfolio-text-link" href={mutualFunds.repo}>GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article className="fellowship-card">
+            <p className="portfolio-kicker">NextLeap · Milestones 1–3</p>
+            <h3>ChatGPT Voice Input</h3>
+            <p>Market research, user segmentation, and wireframes for a voice-input flow that gives mobile users more control over transcription corrections.</p>
+            <div className="portfolio-actions">
+              <Link className="portfolio-text-link" href={voice.href}>Read case study and milestone PDFs <span aria-hidden="true">↗</span></Link>
+            </div>
+          </article>
+        </div>
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <Link
-                href={`/projects/${project.slug}`}
-                className="mt-5 inline-flex items-center text-sm font-semibold text-brand-600 transition-colors hover:text-brand-800"
-              >
-                Learn more
-                <svg
-                  className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                  />
-                </svg>
-              </Link>
+        <h3 className="other-work-title">More product concepts</h3>
+        <div className="other-work-grid">
+          {projects.map((project) => (
+            <article className="other-work-card" key={project.slug}>
+              <h4>{project.title}</h4>
+              <p>{project.description}</p>
+              <Link className="portfolio-text-link" href={"/projects/" + project.slug}>Read concept <span aria-hidden="true">↗</span></Link>
             </article>
           ))}
         </div>

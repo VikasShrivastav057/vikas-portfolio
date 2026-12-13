@@ -356,7 +356,8 @@ export default function CaseStudyPage({ study }: CaseStudyPageProps) {
       {/* Impact */}
       <section className="section-padding">
         <div className="section-container max-w-3xl">
-          <SectionHeading label="Results" title="Impact" />
+          <SectionHeading label="Metrics" title="Illustrative impact" />
+          <p className="mt-4 text-sm leading-relaxed text-slate-600">Figures are included as concept assumptions and projected outcomes.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {study.impact.map((item) => (
               <div
