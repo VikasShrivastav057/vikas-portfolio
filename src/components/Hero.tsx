@@ -10,8 +10,8 @@ export default function Hero() {
         <p className="availability"><span />Open to product &amp; business analyst roles</p>
         <h1 id="name">Vikas<br />Shrivastav<span className="dot">.</span></h1>
         <p className="lead">
-          I’m a requirement analyst and technical recruiter moving into <strong>product management</strong>.
-          I build and test AI tools that help people choose a service, check a fact or review a résumé.
+          I’m a requirements analyst and technical recruiter pursuing <strong>AI Product Manager</strong> and <strong>Prompt Engineer</strong> roles.
+          I build and test tools that help people choose a service, check a fact or review a résumé.
         </p>
         <div className="actions">
           <a className="button solid" href="#projects">Explore work <ArrowDownRight /></a>
