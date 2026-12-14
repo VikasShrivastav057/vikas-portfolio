@@ -85,7 +85,7 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); letter-spacing: -.035em; line-heigh
   align-items: center;
   padding-block: clamp(3.4rem, 5.2vw, 5.2rem);
 }
-.availability { display: flex; align-items: center; gap: .65rem; font-size: .87rem; font-weight: 650; }
+.availability { display: flex; align-items: center; gap: .65rem; font-size: .87rem; font-weight: 650; text-wrap: balance; line-height: 1.55; }
 .availability span { flex: none; width: .55rem; height: .55rem; background: #298054; border-radius: 50%; box-shadow: 0 0 0 4px #dfece0; margin-left: .28rem; }
 .hero h1 { margin: 1.4rem 0 1.65rem -.055em; font-size: clamp(4rem, 8.05vw, 7.05rem); line-height: .98; font-weight: 800; letter-spacing: -.068em; }
 .lead { max-width: 46ch; font-size: clamp(1.05rem, 1.32vw, 1.21rem); letter-spacing: -.016em; line-height: 1.65; color: #444640; }
@@ -93,6 +93,9 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); letter-spacing: -.035em; line-heigh
 .hero .lead { text-wrap: pretty; }
 .hero .lead strong { display: inline-block; }
 .hero .actions { margin-top: 2rem; gap: .9rem; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 0 1.55rem; margin-top: .8rem; }
+.profile-links .inline-link { gap: .45rem; font-size: .915rem; text-decoration: none; }
+.profile-links svg:last-of-type { width: .9rem; height: .9rem; }
 .skyline { margin: 1.5rem 0 0; mix-blend-mode: multiply; }
 .skyline img {
   width: 100%;
@@ -327,9 +330,11 @@ footer :focus-visible, .contact :focus-visible { outline-color: #ff996e; }
   .figures strong { font-size: 1.8rem; }
   .study-end { justify-content: flex-start; }
 }
+@media (max-width: 700px) {
+  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .filters button { padding-inline: .5rem; text-wrap: balance; }
+}
 @media (max-width: 430px) {
-  .filters { display: grid; grid-template-columns: auto 1fr; width: 100%; }
-  .filters button { padding-inline: .5rem; }
   .study-end .button { width: 100%; }
 }
 @media (max-width: 389px) {

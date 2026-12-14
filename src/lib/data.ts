@@ -1,6 +1,7 @@
 export const siteConfig = {
   name: "Vikas Shrivastav",
-  title: "AI Product Management, Prompt Engineering & Business Analysis",
+  title: "AI Product Management, AI Business Analysis & Prompt Engineering",
+  targetRoles: "AI Product Manager, AI Business Analyst and Prompt Engineer",
   url: "https://vikas-portfolio-black-theta.vercel.app",
   email: "vikas.shrivastav524@gmail.com",
   linkedin: "https://www.linkedin.com/in/vikas057/",

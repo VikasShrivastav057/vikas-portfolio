@@ -44,7 +44,7 @@ function Preview({ theme }: Pick<Project, "theme">) {
     case "lab":
       return (
         <div className="sample lesson">
-          <strong><BookOpen /> Product management</strong>
+          <strong><BookOpen /> AI course tutor</strong>
           <span><ListChecks /> Case practice</span>
           <span><ListChecks /> SQL exercises</span>
         </div>

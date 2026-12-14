@@ -11,7 +11,7 @@ export const lab = {
   repo: "https://github.com/VikasShrivastav057/Product-Management",
 };
 
-export const filters = ["All work", "Product discovery", "AI tools", "Business analysis"] as const;
+export const filters = ["All work", "AI Product Management", "AI Business Analysis", "Prompt Engineering"] as const;
 export type Filter = (typeof filters)[number];
 
 export type Project = {
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     title: "Urban Company",
     category: "NextLeap graduation project",
     summary: "Could a simpler way to choose a home service bring customers back within 90 days? I traced the friction from customer interviews to a working guide.",
-    tags: ["Product discovery", "AI tools", "Business analysis"],
+    tags: ["AI Product Management", "AI Business Analysis"],
     theme: "urban",
   },
   {
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     title: "MF Facts",
     category: "NextLeap · AI & retrieval",
     summary: "How I scoped a facts-only assistant for three HDFC funds, designed prompts for source selection and tested when to answer, clarify or decline.",
-    tags: ["AI tools"],
+    tags: ["AI Business Analysis", "Prompt Engineering"],
     theme: "facts",
   },
   {
@@ -48,7 +48,7 @@ export const projects: Project[] = [
     title: "ChatGPT Voice",
     category: "NextLeap · Mobile UX",
     summary: "A correction flow for people who dictate long prompts and want to check a misheard word before sending.",
-    tags: ["Product discovery"],
+    tags: ["AI Product Management"],
     theme: "voice",
   },
   {
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     title: "TalentRank AI",
     category: "Independent · Recruitment",
     summary: "A recruiting workspace that links a match score to résumé evidence. A Salesforce reporting example shows how to turn missing details into interview questions.",
-    tags: ["AI tools", "Business analysis"],
+    tags: ["AI Business Analysis", "Prompt Engineering"],
     theme: "talent",
     demoLabel: "Recruiter sign-in",
   },
@@ -64,8 +64,8 @@ export const projects: Project[] = [
     ...lab,
     title: "PM Learning Lab",
     category: "Independent · Education",
-    summary: "A study space connecting 52 lessons on product, SQL and delivery with seven cases and a tutor that points back to the course.",
-    tags: ["Product discovery", "Business analysis"],
+    summary: "An AI tutor that helps learners apply 52 lessons to seven cases. Its prompt tells it to point out missing information in a worked example.",
+    tags: ["AI Product Management", "Prompt Engineering"],
     theme: "lab",
     demoLabel: "Open course",
   },
