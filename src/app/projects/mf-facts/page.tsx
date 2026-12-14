@@ -7,12 +7,12 @@ export const metadata = pageMeta(project.href, "MF Facts · Prompt engineering a
 
 const chapters: Chapter[] = [
   {
-    id: "scope", label: "Product scope", title: "One verifiable answer at a time",
+    id: "scope", label: "AI assistant scope", title: "One verifiable answer at a time",
     body: <>
       <p>Someone looking up an expense ratio needs to know which plan it applies to and when it was checked. A fluent answer for the wrong plan could look just as convincing as the right one.</p>
       <p>I scoped this independent Groww concept to HDFC Large Cap, Flexi Cap and ELSS Tax Saver. I focused on questions such as minimum SIP, lock-in, benchmarks and statement instructions. Each answer includes an official link and a snapshot date.</p>
       <Reading title="Try an ambiguous request"><p>Ask “What is the expense ratio for HDFC Flexi Cap?” with the plan unset. The assistant should ask which plan you mean before giving a number.</p></Reading>
-      <p>I bounded the product to public information. Investment recommendations, personal statements and return comparisons fall outside that boundary.</p>
+      <p>I limited the assistant to public information. Investment recommendations, personal statements and return comparisons fall outside that boundary.</p>
     </>,
   },
   {

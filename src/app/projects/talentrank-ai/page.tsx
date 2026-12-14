@@ -2,7 +2,7 @@ import PortfolioStudy, { Flow, Reading, Resources, type Chapter } from "@/compon
 import { talent } from "@/lib/projects";
 import { pageMeta } from "@/lib/metadata";
 
-export const metadata = pageMeta(talent.href, "TalentRank AI · Recruiting workflows",
+export const metadata = pageMeta(talent.href, "TalentRank AI · AI business analysis",
   "Explore how TalentRank AI turns technical requirements into résumé evidence and follow-up questions, with a Salesforce CRM reporting example.");
 
 const chapters: Chapter[] = [
@@ -14,7 +14,7 @@ const chapters: Chapter[] = [
     </>,
   },
   {
-    id: "requirements", label: "Requirements", title: "Keep the underlying evidence visible",
+    id: "requirements", label: "AI business analysis", title: "Keep the underlying evidence visible",
     body: <>
       <Flow steps={["Select a job", "Upload résumés", "Review evidence", "Record follow-ups"]} />
       <Reading title="Example requirement"><p>As a recruiter, I want to open the original résumé beside the analysis so I can check whether the evidence supports a match before I act on it.</p></Reading>
@@ -45,6 +45,8 @@ const chapters: Chapter[] = [
     id: "design", label: "Technical choices", title: "A percentage needs context",
     body: <>
       <p>The implementation fingerprints files to detect duplicates. It separates private file storage from structured profiles and job-level results. Recruiter notes stay separate from generated analysis.</p>
+      <h3>Prompt engineering for résumé review</h3>
+      <p>The prompt asks the model to compare one résumé with one job description. It gives more weight to responsibilities and project evidence than to isolated keywords. I’d test that instruction with two résumés that both mention Salesforce but describe different work.</p>
       <p>The score is a job-specific summary. It cannot establish a person’s ability or a hiring probability. If extraction fails or a résumé is silent, a reviewer needs to see the uncertainty and decide what to ask. The workflow reserves the decision for the recruiter.</p>
       <p>The public link opens the recruiter sign-in. The repository documents the intake flow and its fallback when AI capacity is unavailable.</p>
       <Resources links={[["Review the workflow on GitHub", talent.repo]]} />
