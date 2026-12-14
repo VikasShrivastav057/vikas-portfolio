@@ -2,9 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
-import { ArrowRight, BookOpen, Check, FileSearch, Mic, Search, ListChecks } from "lucide-react";
-import { filters, projects, type Filter, type Project } from "@/lib/projects";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import {
+  ArrowRight, AudioLines, BookOpen, Check, Database, FileSearch,
+  ListChecks, MessageSquareText, Mic, Search, Sparkles, Tags,
+} from "lucide-react";
+import { aiSkills, views, type Project } from "@/lib/projects";
 import { External } from "./Links";
 
 function Preview({ theme }: Pick<Project, "theme">) {
@@ -52,16 +56,16 @@ function Preview({ theme }: Pick<Project, "theme">) {
   }
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, featured }: { project: Project; featured: boolean }) {
   const { category, href, title, summary, demo, demoLabel, theme } = project;
   return (
-    <article className={"work-card " + theme} id={theme === "talent" ? "independent-projects-title" : undefined}>
+    <article className={"work-card " + theme + (featured ? " featured" : "")} id={theme === "talent" ? "independent-projects-title" : undefined}>
       <div className="work-art" aria-hidden="true"><Preview theme={theme} /></div>
       <div className="work-copy">
         <p className="eyebrow">{category}</p>
         <h3><Link prefetch={false} className="card-link" href={href}>{title}</Link></h3>
         <p>{summary}</p>
-        {theme === "urban" && (
+        {featured && (
           <div className="evidence"><span>1,500 reviews</span><span>12 interviews</span><span>7 MVP testers</span></div>
         )}
         <div className="actions">
@@ -74,23 +78,86 @@ function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-export default function Projects() {
-  const [active, setActive] = useState<Filter>("All work");
-  const visible = projects.filter(project => active === "All work" || project.tags.includes(active));
+const skillIcons = {
+  workflow: MessageSquareText, discovery: Tags, architecture: Database,
+  design: FileSearch, solution: AudioLines, validation: ListChecks,
+};
+
+function SkillExamples() {
+  return (
+    <div className="skill-examples">
+      {aiSkills.map(({ title, detail, project, anchor }) => {
+        const Icon = skillIcons[anchor];
+        return (
+          <Link prefetch={false} className={"skill-example " + project.theme}
+            key={title} href={project.href + "#" + anchor}>
+            <span className="skill-icon"><Icon aria-hidden="true" /></span>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+            <span className="skill-source">{project.title} <ArrowRight size={17} aria-hidden="true" /></span>
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+const filters = [
+  ...views.map(({ id, label, projects }) => ({ id, label, count: projects.length })),
+  { id: "ai-skills", label: "AI Skills", count: aiSkills.length },
+];
+
+function selectView(id: string) {
+  const url = new URL(window.location.href);
+  if (id === "all") url.searchParams.delete("work");
+  else url.searchParams.set("work", id);
+  url.hash = "projects";
+  window.history.replaceState(null, "", url.href);
+}
+
+function Gallery({ selection }: { selection: string | null }) {
+  const view = views.find(item => item.id === selection) ?? views[0];
+  const skills = selection === "ai-skills";
+  const active = skills ? "ai-skills" : view.id;
   return (
     <section className="wrap section work" id="projects" aria-labelledby="work-title">
       <div className="section-top">
         <h2 id="work-title">Selected work<span className="dot">.</span></h2>
         <div role="group" className="filters" aria-label="Filter projects">
-          {filters.map(label => (
-            <button type="button" key={label} aria-pressed={label === active} onClick={() => setActive(label)}>{label}</button>
+          {filters.map(({ id, label, count }) => (
+            <button type="button" key={id} aria-pressed={id === active}
+              aria-controls="work-results" onClick={() => selectView(id)}>
+              {id === "ai-skills" && <Sparkles size={16} aria-hidden="true" />}
+              {label}<span className="filter-count" aria-hidden="true">{count}</span>
+            </button>
           ))}
         </div>
       </div>
-      <p className="sr-only" role="status">{visible.length} projects shown</p>
-      <div className="work-grid">
-        {visible.map(project => <ProjectCard key={project.href} project={project} />)}
+      <p className="sr-only" role="status" aria-atomic="true">
+        {skills ? aiSkills.length + " AI skills with project examples" : view.label + ", " + view.projects.length + " projects shown"}
+      </p>
+      <div id="work-results">
+        {skills ? <SkillExamples /> : (
+          <div className={active === "all" ? "work-grid" : "work-grid by-role"}>
+            {view.projects.map(project => (
+              <ProjectCard key={project.href} project={project} featured={active === "all" && project.theme === "urban"} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
+  );
+}
+
+function SelectedView() {
+  const params = useSearchParams();
+  return <Gallery selection={params.get("work")} />;
+}
+
+export default function Projects() {
+  return (
+    <Suspense fallback={<Gallery selection={null} />}>
+      <SelectedView />
+    </Suspense>
   );
 }
