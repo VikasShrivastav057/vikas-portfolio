@@ -1,15 +1,14 @@
 export default function About() {
   return (
-    <section id="about" className="section-padding border-y border-[#d8ddd0] bg-[#eef0e6]">
-      <div className="section-container grid gap-5 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
-        <div>
-          <p className="portfolio-kicker">About me</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#162b29] sm:text-4xl">From gathering requirements to testing product ideas</h2>
-        </div>
-        <div className="space-y-4 text-base leading-relaxed text-[#485a55] sm:text-lg">
-          <p>In technical recruiting, I work with teams to understand what a project needs and translate those conversations into clear requirements.</p>
-          <p>At NextLeap, I used those interviewing and synthesis skills to study customer behavior, define success metrics, and build prototypes people could try.</p>
-        </div>
+    <section id="about" aria-labelledby="about-title" className="wrap section split about">
+      <div>
+        <p className="eyebrow">About me</p>
+        <h2 id="about-title">From hiring briefs to product decisions<span className="dot">.</span></h2>
+      </div>
+      <div className="prose">
+        <p>When a client asks for a technical hire, my first question is what that person needs to deliver. The answer often changes which skills are essential and what I ask in the interview.</p>
+        <p>I brought the same habit to the NextLeap Product Manager Fellowship. For my graduation project, I looked at why someone might need another home service yet struggle to pick a package. That led me to prototype a guide and test it with returning customers.</p>
+        <p>I’m looking for a role where I can bring customer conversations, product requirements and prototype testing together. I use AI to help build and debug prototypes, and I check the results against the original requirement.</p>
       </div>
     </section>
   );

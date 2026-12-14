@@ -1,6 +1,7 @@
 export const siteConfig = {
   name: "Vikas Shrivastav",
-  title: "Product Management Portfolio",
+  title: "Product Management, AI & Business Analysis",
+  url: "https://vikas-portfolio-black-theta.vercel.app",
   email: "vikas.shrivastav524@gmail.com",
   linkedin: "https://www.linkedin.com/in/vikas057/",
   github: "https://github.com/VikasShrivastav057",
@@ -13,43 +14,7 @@ export const navLinks = [
   { href: "/#projects", label: "Work" },
   { href: "/#about", label: "About" },
   { href: "/#resume", label: "Experience" },
-  { href: "/#contact", label: "Contact" },
-];
-
-export const skillCategories = [
-  {
-    title: "Product Management",
-    skills: [
-      "Product Strategy",
-      "Roadmapping",
-      "User Research",
-      "A/B Testing",
-      "Go-to-Market",
-      "Stakeholder Management",
-    ],
-  },
-  {
-    title: "AI & Data",
-    skills: [
-      "LLM Applications",
-      "Prompt Engineering",
-      "ML Productization",
-      "Data Analysis",
-      "Experimentation",
-      "AI Ethics & Safety",
-    ],
-  },
-  {
-    title: "Tools & Methods",
-    skills: [
-      "Figma",
-      "Jira / Linear",
-      "SQL",
-      "Python",
-      "Amplitude / Mixpanel",
-      "Notion",
-    ],
-  },
+  { href: "/#certifications", label: "Certifications" },
 ];
 
 export const experience = [
@@ -58,10 +23,9 @@ export const experience = [
     company: "Global Touchpoints Inc",
     period: "Feb 2024 – Present",
     highlights: [
-      "Meet with clients to understand their business needs, project goals, and expectations for technical roles.",
-      "Discuss requirements with clients and project teams to clarify responsibilities, required skills, and which qualifications are essential.",
-      "Translate those discussions into role requirements and screening criteria, and follow up with stakeholders when requirements change.",
-      "Lead technical recruiting for in-house projects and interview candidates against the agreed requirements.",
+      "Meet with clients and project teams to understand the business need behind each technical role.",
+      "Clarify responsibilities, separate essential skills from preferences and turn those decisions into screening criteria.",
+      "Revisit criteria with stakeholders as requirements change. Lead recruiting and interview candidates for in-house projects.",
     ],
   },
   {
@@ -69,9 +33,7 @@ export const experience = [
     company: "Vaspire Technologies",
     period: "Mar 2021 – Nov 2023",
     highlights: [
-      "Recruited candidates across technical skills and roles.",
-      "Managed the candidate's database and interview process",
-      "Managed the candidate's onboarding and training process",
+      "Recruited for technical roles, maintained candidate records and coordinated interviews, onboarding and training.",
     ],
   },
   {

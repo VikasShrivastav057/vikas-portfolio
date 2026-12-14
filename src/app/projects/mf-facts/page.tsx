@@ -1,53 +1,58 @@
-import type { Metadata } from "next";
-import { StudyIntro, StudyLinks, StudySection } from "@/components/PortfolioStudy";
-import { mutualFunds } from "@/lib/nextleap";
+import PortfolioStudy, { Flow, Reading, Resources, type Chapter } from "@/components/PortfolioStudy";
+import { mutualFunds as project } from "@/lib/nextleap";
+import { pageMeta } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "MF Facts | NextLeap Milestone 4",
-  description: "A browser-based mutual fund facts assistant and companion local vector RAG implementation by Vikas Shrivastav.",
-};
+export const metadata = pageMeta(project.href, "MF Facts · Retrieval and AI evaluation",
+  "How a facts-only assistant uses official sources, handles ambiguity and separates a browser search engine from a local vector RAG experiment.");
 
-export default function MutualFundsCase() {
-  return (
-    <article className="portfolio-study">
-      <StudyIntro
-        label="NextLeap · Milestone 4"
-        title="MF Facts"
-        description="An independent Groww concept for answering one mutual fund fact at a time, with a source link and the date the evidence was checked."
-        links={[{ label: "Open the live assistant", href: mutualFunds.demo }, { label: "View GitHub repository", href: mutualFunds.repo }]}
-        facts={[
-          { label: "Scope", value: "Three HDFC Mutual Fund schemes" },
-          { label: "Evidence base", value: "22 public sources and 41 reviewed fact chunks" },
-          { label: "Source snapshot", value: "30 September 2026" },
-        ]}
-      />
-      <div className="section-container study-grid study-grid-single">
-        <div>
-          <StudySection id="scope" title="Make scheme facts easy to verify">
-            <p>The prototype covers HDFC Large Cap Fund, HDFC Flexi Cap Fund and HDFC ELSS Tax Saver Fund. It answers supported questions about minimum SIP, plan-specific expense ratios, exit load, lock-in, risk labels, benchmarks and official directions for statements.</p>
-            <p>Every response provides an official source link and a dated snapshot. The product limits answers to public facts and declines advice, performance comparisons and account-specific requests.</p>
-          </StudySection>
-          <StudySection id="approach" title="Two ways to retrieve evidence">
-            <ul className="study-list">
-              <li><strong>Hosted browser demo.</strong> Filters curated facts by scheme, plan and topic, ranks eligible matches with BM25, and assembles a short response from the matched evidence. Queries run in the browser.</li>
-              <li><strong>Local vector RAG.</strong> Uses MiniLM embeddings, persistent ChromaDB, cosine retrieval and optional Ollama generation. The local code attaches a verified source and date to the selected evidence record.</li>
-            </ul>
-            <p>The repo documents both approaches and includes the source list, setup and evaluation cases.</p>
-          </StudySection>
-          <StudySection id="validation" title="Testing and guardrails">
-            <p>The repo records 66 passing engine checks covering supported facts, plan ambiguity, citations, sensitive-input handling, out-of-scope requests and when to abstain. The snapshot date is shown in the demo so readers can check the current source before relying on it.</p>
-            <StudyLinks links={[{ label: "Review evaluation results", href: mutualFunds.validation }, { label: "View the source inventory", href: mutualFunds.sources }]} />
-          </StudySection>
-          <StudySection id="materials" title="Project materials">
-            <StudyLinks links={[
-              { label: "Open public demo", href: mutualFunds.demo },
-              { label: "Open original Vercel deployment", href: mutualFunds.deployment },
-              { label: "Read project documentation", href: mutualFunds.details },
-              { label: "Browse source code", href: mutualFunds.repo },
-            ]} />
-          </StudySection>
-        </div>
-      </div>
-    </article>
-  );
+const chapters: Chapter[] = [
+  {
+    id: "scope", label: "Product scope", title: "One verifiable answer at a time",
+    body: <>
+      <p>Someone looking up an expense ratio needs to know which plan it applies to and when it was checked. A fluent answer for the wrong plan could look just as convincing as the right one.</p>
+      <p>I scoped this independent Groww concept to HDFC Large Cap, Flexi Cap and ELSS Tax Saver. I focused on questions such as minimum SIP, lock-in, benchmarks and statement instructions. Each answer includes an official link and a snapshot date.</p>
+      <Reading title="Try an ambiguous request"><p>Ask “What is the expense ratio for HDFC Flexi Cap?” with the plan unset. The assistant should ask which plan you mean before giving a number.</p></Reading>
+      <p>I bounded the product to public information. Investment recommendations, personal statements and return comparisons fall outside that boundary.</p>
+    </>,
+  },
+  {
+    id: "architecture", label: "Two retrieval paths", title: "Where a model earns its cost",
+    body: <>
+      <p>Six scheme pages, scheme documents, fund facts and supporting disclosures make up a 22-source inventory. I used a reviewed set of 41 short facts tagged by scheme, topic, plan and date. The source links travel with the records.</p>
+      <h3>Public browser demo</h3>
+      <Flow steps={["Check scope and missing inputs", "Filter by scheme, plan and topic", "Rank text matches with BM25", "Return the fact, source and date"]} />
+      <p>This path keeps questions in the browser and avoids a model call for each lookup. Its weak point is unfamiliar wording. The engine asks for clarification or declines when it cannot retrieve suitable evidence.</p>
+      <h3>Local retrieval-augmented generation (RAG)</h3>
+      <Flow steps={["Embed the facts with MiniLM", "Store vectors in ChromaDB", "Retrieve by cosine similarity", "Ask Ollama to select an evidence ID"]} />
+      <p>The prompt limits the model to the retrieved candidates. Code validates the selected record and attaches its URL and date. This reduces the risk of a fabricated citation, though the model could still pick the wrong record. Local inference adds model downloads, memory use and latency.</p>
+    </>,
+  },
+  {
+    id: "validation", label: "Evaluation", title: "A refusal can be a passing test",
+    body: <>
+      <p>The published browser suite records <strong>66 of 66 passing cases</strong> against the September 2026 snapshot. It covers fact retrieval, clarifications, sensitive input, advice, unsupported topics and source attribution. The local model needs its own evaluation.</p>
+      <ul>
+        <li><strong>Answer</strong> a supported question and attach the matching evidence.</li>
+        <li><strong>Clarify</strong> when the question could refer to two plans.</li>
+        <li><strong>Decline</strong> when a user asks which fund to buy, shares personal identifiers or tries to override the scope.</li>
+      </ul>
+      <Resources links={[["Evaluation record", project.validation], ["Source inventory", project.sources]]} />
+    </>,
+  },
+  {
+    id: "materials", label: "Next experiment", title: "Test fresh questions before expanding",
+    body: <>
+      <p>I would collect unseen paraphrases and compare the two paths on the same questions. I’d track correct fact and plan, citation accuracy, appropriate refusal, response time and cost per question. A larger corpus also needs a refresh process to flag changed disclosures before publishing new facts.</p>
+      <p>For this prototype, readers can check each dated answer against its source. The demo has no access to investment accounts.</p>
+      <Resources links={[["Implementation notes", project.details], ["Local RAG guide", project.repo + "/blob/main/CLASS_STYLE_RAG_GUIDE.md"]]} />
+    </>,
+  },
+];
+
+export default function Facts() {
+  return <PortfolioStudy category="NextLeap · Milestone 4 · Independent Groww concept" title="MF Facts"
+    introduction="I wanted people to be able to check a mutual fund fact in two steps. Ask a narrow question, then open the source behind the answer."
+    role="I defined the supported questions, citation rules and refusal cases, then used AI-assisted development to prototype and test retrieval."
+    evidence="66 scripted browser checks passed. The separate local model experiment has no equivalent benchmark yet."
+    links={[["Try MF Facts", project.demo], ["View GitHub", project.repo]]} chapters={chapters} />;
 }

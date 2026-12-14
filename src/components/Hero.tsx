@@ -1,23 +1,27 @@
-import Link from "next/link";
-import { urban } from "@/lib/nextleap";
+import Image from "next/image";
+import { ArrowDownRight, MapPin } from "lucide-react";
+import { DownloadResume } from "./Links";
+import { siteConfig } from "@/lib/data";
 
 export default function Hero() {
   return (
-    <section id="home" className="portfolio-hero">
-      <div className="section-container hero-inner">
-        <div>
-          <p className="portfolio-kicker">Product management portfolio</p>
-          <h1>Vikas<br />Shrivastav<span>.</span></h1>
-        </div>
-        <div className="hero-intro">
-          <p className="hero-summary">I research how people make decisions and prototype AI tools that help them act with confidence.</p>
-          <p className="hero-background">Technical recruiting and requirements gathering background. NextLeap Product Manager Fellowship.</p>
-          <div className="portfolio-actions">
-            <Link className="portfolio-button button-lime" href={urban.href}>Read my graduation project <span aria-hidden="true">↗</span></Link>
-            <a className="hero-contact" href="#contact">Get in touch <span aria-hidden="true">↓</span></a>
-          </div>
+    <section id="home" className="wrap hero" aria-labelledby="name">
+      <div className="intro">
+        <p className="availability"><span />Open to product &amp; business analyst roles</p>
+        <h1 id="name">Vikas<br />Shrivastav<span className="dot">.</span></h1>
+        <p className="lead">
+          I’m a requirement analyst and technical recruiter moving into <strong>product management</strong>.
+          I build and test AI tools that help people choose a service, check a fact or review a résumé.
+        </p>
+        <div className="actions">
+          <a className="button solid" href="#projects">Explore work <ArrowDownRight /></a>
+          <DownloadResume />
         </div>
       </div>
+      <figure className="skyline">
+        <Image src="/work/delhi.webp" alt="" width={1250} height={833} sizes="(max-width: 740px) 92vw, (max-width: 1400px) 49vw, 675px" priority />
+        <figcaption><MapPin size={15} /> {siteConfig.location}, India</figcaption>
+      </figure>
     </section>
   );
 }

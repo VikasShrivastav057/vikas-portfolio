@@ -1,122 +1,108 @@
 import Image from "next/image";
-import type { Metadata } from "next";
-import { StudyIntro, StudyLinks, StudySection } from "@/components/PortfolioStudy";
+import PortfolioStudy, { Flow, Reading, Resources, type Chapter } from "@/components/PortfolioStudy";
 import { urban } from "@/lib/nextleap";
+import { pageMeta } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Urban Company | Help Me Choose",
-  description: "Vikas Shrivastav’s NextLeap graduation project on 90-day repeat service completion, AI-powered discovery, and guided service selection.",
-};
+export const metadata = pageMeta(urban.href, "Urban Company · Help Me Choose",
+  "An independent NextLeap case study on 90-day repeat bookings, customer research, service selection and the Help Me Choose MVP.");
 
-const sections = [
-  ["goal", "Business goal"],
-  ["discovery", "Discovery engine"],
-  ["research", "User research"],
-  ["priorities", "Prioritization"],
-  ["prototype", "Prototype"],
-  ["testing", "Testing"],
-  ["measurement", "Success metrics"],
-  ["materials", "Project materials"],
+const chapters: Chapter[] = [
+  {
+    id: "goal", label: "The 90-day goal", title: "The next job might be different",
+    body: <>
+      <p>One customer had booked an AC service. The next time they needed help, it was for home cleaning. There were so many partial cleaning packages that the customer struggled to choose and did not book again.</p>
+      <p>A shortcut to the last booking would have brought that person straight back to AC service. I wanted to test whether we could help someone with a new need find the right package while keeping prices and professional policies fixed.</p>
+      <Reading title="What counts as a repeat?"><p>Start with each customer’s first eligible core service completed in the cohort month. Follow that customer for 90 days and count a second qualifying completion in any category once. Exclude InstaHelp from the starting cohort and exclude redos, warranty visits and refunded bookings from repeats.</p></Reading>
+    </>,
+  },
+  {
+    id: "discovery", label: "Review analysis", title: "What 1,500 public reviews could tell me",
+    body: <>
+      <p>In Discovery Studio, I used AI-assisted labels to organize Google Play feedback by issue, category and point in the journey. I could trace a theme back to a review and check the text behind it.</p>
+      <div className="figures">
+        <div><strong>197</strong>Support</div>
+        <div><strong>168</strong>Availability</div>
+        <div><strong>127</strong>Service quality</div>
+      </div>
+      <p>Reviews can carry multiple labels. Support appeared most often. People who leave quietly are harder to see, and review text alone cannot establish a completed booking or its date.</p>
+      <p>My initial blind label check agreed on 16 of 19 comparable items. The later 20/20 comparison followed corrections after seeing model labels. I kept the original result as the independent check.</p>
+      <Resources links={[["Open Discovery Studio", urban.engine], ["AI evidence log", urban.log]]} />
+    </>,
+  },
+  {
+    id: "research", label: "Survey & interviews", title: "When did choosing become hard?",
+    body: <>
+      <p>Of 20 survey entries, 16 reported a completed service. Thirteen had a full 90-day window and a definite answer. <strong>Four of 13 (30.8%)</strong> said they booked again within that window. This was a small self-reported sample. Only transaction data could establish a baseline for repeat completions.</p>
+      <p>In a separate question with no time limit, four of the nine non-repeat respondents later chose Urban Company for a similar job. Three chose a local provider, one contacted the same professional directly and one used another platform.</p>
+      <p>Five of 12 interview records described difficulty choosing, with one approximate recency date. Some people had an urgent need or had lost trust after a poor service. Others had no second need. I focused on returning customers who knew what they wanted done but could not map it to a package.</p>
+      <Reading title="Adarsh · illustrative persona"><p>Adarsh wants a clean kitchen and has no idea which add-ons cover the cabinets. He needs a plain-language explanation of what each package includes before he can compare prices.</p></Reading>
+      <Resources links={[["Read anonymized research", urban.research]]} />
+    </>,
+  },
+  {
+    id: "priorities", label: "Prioritization", title: "Why I started with a guide",
+    body: <>
+      <p>A local provider can ask a follow-up question. The catalogue assumes the customer already knows the service name. I chose one part of that gap I could test in a prototype and estimated impact and effort before building.</p>
+      <div className="choices">
+        <div><h3>Help Me Choose</h3><small>High impact · Medium effort</small><p>Start here. A description works even when the next job is in a different category.</p></div>
+        <div><h3>Book Again</h3><small>Medium impact · Low effort</small><p>Keep a shortcut for customers who want the same service.</p></div>
+        <div><h3>Compare packages</h3><small>Medium impact · Medium effort</small><p>Offer this once the customer has two or three plausible choices.</p></div>
+        <div><h3>Personalized home</h3><small>Uncertain impact · High effort</small><p>Defer it. The last booking is a weak signal for a new household problem.</p></div>
+      </div>
+    </>,
+  },
+  {
+    id: "prototype", label: "Prototype", title: "From a request to a booking preview",
+    body: <>
+      <Flow steps={["Describe the job", "Clarify or match", "Compare scope", "Preview a slot"]} />
+      <p>Try “My AC is not cooling.” A routine cleaning may sound relevant, but the symptom calls for diagnosis. The guide uses a service catalogue with language matching, including common Hindi and Hinglish phrasing. When the request is unclear, it can ask a question or withhold a suggestion.</p>
+      <figure className="example-screens">
+        <Image src="/work/urban-company-search.jpg" width={848} height={391} alt="Six categories in the earlier service picker, including AC repair and home cleaning" sizes="(min-width: 760px) 440px, 85vw" />
+        <Image src="/work/urban-company-results.jpg" width={430} height={296} alt="Earlier tap-through result with a starting price and a prompt to confirm the repair variant" sizes="(min-width: 760px) 250px, 65vw" />
+        <figcaption>Early screens for browsing categories and checking the scope of a repair.</figcaption>
+      </figure>
+      <p>The current prototype keeps the same guide across 194 city entries. Prices and durations come from local snapshots. Missing values are flagged. The last step simulates scheduling and payment, with a link to Urban Company for current details and actual booking.</p>
+      <Resources links={[["Try Help Me Choose", urban.demo], ["City regression tests", urban.repo + "/blob/main/tests/test_city_service_guide.py"]]} />
+    </>,
+  },
+  {
+    id: "testing", label: "What changed", title: "A repair request exposed a gap",
+    body: <>
+      <p>Six of seven participants initially reported a suitable recommendation. A washing-machine repair request failed. I revised the repair routing, clarified scope and made inspection charges easier to distinguish from the final repair cost.</p>
+      <p>All seven reported a suitable match in their latest session. Three fit the narrower target segment. Sessions spanned different prototype versions, so the retest supports that particular fix and leaves the effect on retention open.</p>
+    </>,
+  },
+  {
+    id: "measurement", label: "Success metrics", title: "Would the guide change repeat completion?",
+    body: <>
+      <p>I would randomly assign eligible customers after their first qualifying completion to manual browsing or browsing with the guide available. Follow both groups for the full 90 days and include everyone assigned, even if they never open the guide.</p>
+      <Reading title="Proposed target · 10% relative lift">
+        <p>Divide customers with another qualifying completion within 90 days by all eligible customers in each group. Compare that rate with the control. Retention impact is still unmeasured.</p>
+      </Reading>
+      <h3>Where the rate could change</h3>
+      <Flow steps={["Return to the app", "Start a booking", "Confirm a slot", "Complete service"]} />
+      <p>For the in-app journey, measure each step as a share of customers reaching the previous one in the same cohort and window. Compare across categories and check whether the guide helps with unfamiliar services.</p>
+      <ul>
+        <li><strong>Decision quality.</strong> Target at least 90% correct recommendations and 85% suitable selections, with 30% lower median decision time.</li>
+        <li><strong>Restraint.</strong> Target at least 95% correct next actions, at most 5% unnecessary suggestions and zero unsupported factual claims in the audit.</li>
+        <li><strong>Next test.</strong> Check no-need cases and unavailable listings, then watch cancellations and complaints alongside repeat completions.</li>
+      </ul>
+    </>,
+  },
+  {
+    id: "materials", label: "Project materials", title: "Explore the project",
+    body: <>
+      <p>The graduation deck documents an earlier Delhi NCR checkout. The current prototype extends the same booking preview to other cities.</p>
+      <Resources links={[["Graduation deck (Canva)", urban.deck], ["Source code", urban.repo], ["Research notes", urban.research], ["Test history", urban.log]]} />
+    </>,
+  },
 ];
 
-export default function UrbanCompanyCase() {
-  return (
-    <article className="portfolio-study">
-      <StudyIntro
-        label="NextLeap graduation project · Consumer growth"
-        title="Urban Company — Help Me Choose"
-        description="I explored why home-service customers book elsewhere or postpone their next booking, then prototyped a guide to help returning customers choose a suitable service."
-        links={[{ label: "Try the live demo", href: urban.demo }, { label: "View the 10-slide deck", href: urban.deck }]}
-        facts={[
-          { label: "Role", value: "Product research, prioritization and prototyping" },
-          { label: "Research sources", value: "1,500 reviews, survey and interviews" },
-          { label: "Scope", value: "Independent fellowship project" },
-        ]}
-      />
-      <div className="section-container study-grid">
-        <aside className="study-index">
-          <nav aria-label="On this page">
-            <p>On this page</p>
-            <ul>{sections.map(([id, label]) => <li key={id}><a href={"#" + id}>{label}</a></li>)}</ul>
-          </nav>
-        </aside>
-        <div>
-          <StudySection id="goal" title="The 90-day business goal">
-            <p>Urban Company connects customers with home-service professionals across categories such as cleaning, salon, AC repair, and plumbing. The fellowship brief asked how to increase repeat service completion through customer-side changes, with existing prices and professional policies in place.</p>
-            <p className="study-callout"><strong>Primary KPI.</strong> The percentage of eligible anchor customers who complete another qualifying booking within 90 days. Each customer enters the cohort once through their first core service completion in the anchor month. InstaHelp is excluded from the anchor cohort. Redos, warranty visits and refunded bookings are excluded from qualifying repeats.</p>
-            <ol className="study-flow" aria-label="KPI tree funnel">
-              <li>Customer returns</li><li>Starts a booking</li><li>Confirms a slot</li><li>Completes service</li>
-            </ol>
-            <p>The brief estimated that repeat customers generated about 84% of net transaction value. I treated another genuine service need as context for reading the funnel. At each stage I tracked the share moving forward, from app revisit and booking initiation through confirmation and completion.</p>
-          </StudySection>
-
-          <StudySection id="discovery" title="What 1,500 reviews revealed">
-            <p>The AI Discovery Engine applied structured labels to public Google Play reviews across service category, issue, journey stage, repeat intent and switching evidence. I kept review IDs traceable and reviewed a 20-item sample to check and correct labels.</p>
-            <dl className="study-stat-grid">
-              <div><dt>Support</dt><dd>197</dd></div>
-              <div><dt>Availability</dt><dd>168</dd></div>
-              <div><dt>Service quality</dt><dd>127</dd></div>
-            </dl>
-            <p>These counts include both primary and secondary issue tags in the saved analysis. Public reviews overrepresent people motivated to post and miss many customers who quietly leave. To investigate selection friction and genuine repeat needs, I looked at customer interviews and survey responses.</p>
-            <p>The original blind review agreed on 16 of 19 comparable items. The corrected labels matched all 20 after review. The corrected comparison includes manual amendments.</p>
-            <StudyLinks links={[{ label: "Open Discovery Engine", href: urban.engine }, { label: "Read AI evidence log", href: "https://github.com/VikasShrivastav057/urban-company-discovery-studio/blob/main/AI_EVIDENCE_LOG.md" }]} />
-          </StudySection>
-
-          <StudySection id="research" title="When a local provider feels easier">
-            <p>Of 20 survey entries, 13 respondents had a full 90-day window and gave a definite answer. Four of those 13 (30.8%) reported booking again within 90 days of their first service. In a separate, untimed question, four of the nine non-repeat respondents chose Urban Company when they next needed the same service, three chose a local provider, one contacted the same professional directly, and one chose another platform.</p>
-            <p>I used 12 interview records, including five aligned with the selection-friction segment on reported responses. One had approximate recency. Interviews and survey answers were self-reported, and the survey measured reported bookings. The proposed experiment measures completed transactions.</p>
-            <p className="study-callout"><strong>Target customer.</strong> Someone who has another genuine home-service need within 90 days and finds it hard to choose among similar or partial packages. The deck’s Adarsh persona illustrates the problem. A customer might know they need their home cleaned and still struggle to identify which package covers the job.</p>
-            <p>Other customers cited unexpected charges, availability or lost trust after a service. Those findings helped set the scope of what a selection guide could address.</p>
-          </StudySection>
-
-          <StudySection id="priorities" title="Why I chose guided selection">
-            <p>I prioritized the moment when a returning customer understands the job they need done and has trouble matching it to the right package. The impact and effort ratings reflect product hypotheses.</p>
-            <div className="study-table-wrap">
-              <table className="study-table">
-                <thead><tr><th scope="col">Option</th><th scope="col">Impact</th><th scope="col">Effort</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Help Me Choose</th><td>High</td><td>Medium</td></tr>
-                  <tr><th scope="row">Book Again</th><td>Medium</td><td>Low</td></tr>
-                  <tr><th scope="row">Compare packages</th><td>Medium</td><td>Medium</td></tr>
-                  <tr><th scope="row">Personalized homepage</th><td>Uncertain</td><td>High</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>Help Me Choose serves unfamiliar needs. Book Again is a shortcut for customers who already know the service they want. Comparing up to three options supports decisions once users have a shortlist.</p>
-          </StudySection>
-
-          <StudySection id="prototype" title="From a service need to a suitable option">
-            <ol className="study-flow" aria-label="Prototype journey">
-              <li>Describe a need</li><li>Match or clarify</li><li>Compare scope</li><li>Preview booking</li>
-            </ol>
-            <p>The Streamlit prototype accepts natural-language requests in English and common Hindi or Hinglish. It shows available catalogue details such as estimated duration, listed pricing, scope and exclusions; asks follow-up questions for ambiguity; and can abstain when evidence is insufficient. The Delhi NCR flow has a simulated checkout. Other supported locations can browse regional listings, and official Urban Company pages provide current prices and availability.</p>
-            <div className="study-screens">
-              <figure><Image src="/work/urban-company-search.jpg" alt="Six home-service categories in an earlier Help Me Choose prototype" width={848} height={391} sizes="(min-width: 920px) 440px, 90vw" /><figcaption>Service discovery · Earlier prototype</figcaption></figure>
-              <figure><Image src="/work/urban-company-results.jpg" alt="Earlier prototype result for a wash basin leak, showing a starting-price example and an official listing link" width={445} height={306} sizes="(min-width: 920px) 310px, 90vw" /><figcaption>Example result · Earlier prototype</figcaption></figure>
-            </div>
-            <p>The booking preview lets users choose a preferred date and time and see a simulated payment step. The journey hands off to the official Urban Company site for any real booking.</p>
-          </StudySection>
-
-          <StudySection id="testing" title="What changed after testing">
-            <p>Across seven researcher-reported participants, six initially received a suitable match and all seven received one in their latest session. Three participants aligned with the primary target segment. The sessions spanned prototype versions.</p>
-            <p>After a washing-machine repair request failed to match, I improved repair routing and retested the task. Other changes included clearer package scope, clarification for ambiguous queries, and checkout fixes. The deck records 9 of 9 targeted technical checks for v2.9.5. That check applies to the tested build.</p>
-            <StudyLinks links={[{ label: "Read the technical QA summary", href: "https://github.com/VikasShrivastav057/urban-company-discovery-studio/blob/main/AI_EVIDENCE_LOG.md#final-release-regression-audit--13-december-2026" }, { label: "Read research and retest notes", href: urban.research }]} />
-          </StudySection>
-
-          <StudySection id="measurement" title="How I would measure impact">
-            <p>Run a randomized comparison against manual browsing for eligible returning users, then follow both cohorts for the full 90 days. The proposed success target is a 10% relative increase in repeat completions. Retention impact remains unmeasured.</p>
-            <p>The thresholds below are proposed evaluation targets. Keep manual browsing available and direct customers to current official details.</p>
-            <ul className="study-list">
-              <li><strong>Leading indicators.</strong> At least 90% correct recommendations and 85% appropriate selections, with median time to choose 30% lower than manual search.</li>
-              <li><strong>AI guardrails.</strong> At least 95% correct next actions, at most 5% unnecessary recommendations, and zero unsupported factual claims in the audit.</li>
-            </ul>
-          </StudySection>
-
-          <StudySection id="materials" title="Project materials">
-            <StudyLinks links={[{ label: "View the 10-slide deck", href: urban.deck }, { label: "Try the live demo", href: urban.demo }, { label: "Open the GitHub repository", href: urban.repo }, { label: "Read anonymized research", href: urban.research }]} />
-          </StudySection>
-        </div>
-      </div>
-    </article>
-  );
+export default function UrbanCase() {
+  return <PortfolioStudy category="NextLeap graduation project · Independent study of Urban Company"
+    title="Help Me Choose"
+    introduction="Could simpler service selection help more customers complete a second booking within 90 days? I tested a guide that starts with a household problem."
+    role="I investigated repeat needs, prioritized selection friction and used AI-assisted development to build and refine the prototype. This was independent fellowship work."
+    evidence="1,500 public reviews, 20 survey entries, 12 interview records and seven reported prototype tests. Retention lift remains a hypothesis."
+    links={[["Try the live MVP", urban.demo], ["Explore the research dashboard", urban.engine]]} chapters={chapters} />;
 }
