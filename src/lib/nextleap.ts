@@ -4,13 +4,13 @@ export const urban = {
   deck: "https://www.canva.com/d/a2LZr3gsH9nQCNL",
   engine: "https://urban-company-discovery-studio.streamlit.app/",
   repo: "https://github.com/VikasShrivastav057/urban-company-discovery-studio",
+  log: "https://github.com/VikasShrivastav057/urban-company-discovery-studio/blob/main/AI_EVIDENCE_LOG.md",
   research: "https://github.com/VikasShrivastav057/urban-company-discovery-studio/blob/main/PRIMARY_RESEARCH_SUMMARY.md",
 };
 
 export const mutualFunds = {
   href: "/projects/mf-facts",
   demo: "https://mf-facts-nextleap.vercel.app/",
-  deployment: "https://mf-facts-nextleap-b053pw5gx-vikas-shrivastav.vercel.app/",
   repo: "https://github.com/VikasShrivastav057/mf-facts-nextleap",
   details: "https://github.com/VikasShrivastav057/mf-facts-nextleap/blob/main/MILESTONE_4_DETAILED_EXPLANATION.md",
   validation: "https://github.com/VikasShrivastav057/mf-facts-nextleap/blob/main/validation.json",

@@ -1,52 +1,64 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { External } from "./Links";
 
-type StudyLink = { label: string; href: string };
+type Resource = [label: string, href: string];
+export type Chapter = { id: string; title: string; label: string; body: ReactNode };
 
-export function StudyLinks({ links }: { links: StudyLink[] }) {
+export function Resources({ links }: { links: Resource[] }) {
   return (
-    <div className="portfolio-actions">
-      {links.map(({ label, href }, index) => (
-        <a key={href} className={index === 0 ? "portfolio-button button-dark" : "portfolio-text-link"} href={href}>
-          {label} <span aria-hidden="true">↗</span>
-        </a>
-      ))}
+    <div className="actions resources">
+      {links.map(([label, href]) => <External href={href} key={href}>{label}</External>)}
     </div>
   );
 }
 
-export function StudyIntro({
-  label, title, description, links, facts,
-}: {
-  label: string;
-  title: string;
-  description: string;
-  links?: StudyLink[];
-  facts?: { label: string; value: string }[];
-}) {
-  return (
-    <header className="study-intro">
-      <div className="section-container">
-        <Link className="portfolio-text-link study-back" href="/#projects"><span aria-hidden="true">←</span> All projects</Link>
-        <p className="portfolio-kicker">{label}</p>
-        <h1>{title}</h1>
-        <p className="study-lede">{description}</p>
-        {links && <StudyLinks links={links} />}
-        {facts && (
-          <dl className="study-facts">
-            {facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
-          </dl>
-        )}
-      </div>
-    </header>
-  );
+export function Flow({ steps }: { steps: string[] }) {
+  return <ol className="flow">{steps.map(step => <li key={step}>{step}</li>)}</ol>;
 }
 
-export function StudySection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+export function Reading({ title, children }: { title: string; children: ReactNode }) {
+  return <div className="insight"><h3>{title}</h3>{children}</div>;
+}
+
+export default function PortfolioStudy({ category, title, introduction, role, evidence, links, chapters }: {
+  category: string;
+  title: string;
+  introduction: string;
+  role: string;
+  evidence: string;
+  links: Resource[];
+  chapters: Chapter[];
+}) {
   return (
-    <section className="study-section" id={id} aria-labelledby={id + "-heading"}>
-      <h2 id={id + "-heading"}>{title}</h2>
-      <div className="study-copy">{children}</div>
-    </section>
+    <article>
+      <header className="study-hero">
+        <p className="eyebrow">{category}</p>
+        <h1>{title}<span className="dot">.</span></h1>
+        <p className="lead">{introduction}</p>
+        <div className="actions">
+          {links.map(([label, href], index) => (
+            <External key={href} href={href} className={index === 0 ? "button solid" : "inline-link"}>{label}</External>
+          ))}
+        </div>
+        <dl className="brief">
+          <div><dt>My contribution</dt><dd>{role}</dd></div>
+          <div><dt>Evidence so far</dt><dd>{evidence}</dd></div>
+        </dl>
+      </header>
+      <div className="reading">
+        <nav aria-label="On this page" className="chapters">
+          <p className="eyebrow">On this page</p>
+          <ul>{chapters.map(({ id, label }) => <li key={id}><a href={"#" + id}>{label}</a></li>)}</ul>
+        </nav>
+        <div className="chapters-body">
+          {chapters.map(({ id, title, body }) => (
+            <section id={id} key={id} aria-labelledby={id + "-heading"}>
+              <h2 id={id + "-heading"}>{title}</h2>
+              <div className="prose">{body}</div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </article>
   );
 }

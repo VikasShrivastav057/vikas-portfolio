@@ -1,21 +1,17 @@
+import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/lib/data";
+import { External } from "./Links";
 
 export default function Contact() {
   return (
-    <section id="contact" className="section-padding border-y border-[#d8ddd0] bg-[#eaf0df]">
-      <div className="section-container">
-        <h2 className="section-title">Get in touch</h2>
-        <p className="section-subtitle">I’m open to discussing product management and business analysis opportunities.</p>
-        <div className="portfolio-actions">
-          <a className="portfolio-button button-dark" href={`mailto:${siteConfig.email}`} aria-label={`Email ${siteConfig.email}`}>
-            {siteConfig.email}
-          </a>
-          <a className="portfolio-text-link" href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn <span aria-hidden="true">↗</span>
-          </a>
-          <a className="portfolio-text-link" href={siteConfig.github} target="_blank" rel="noopener noreferrer">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
+    <section id="contact" className="contact" aria-labelledby="contact-title">
+      <div className="wrap">
+        <h2 id="contact-title">Get in touch<span className="dot">.</span></h2>
+        <p>I’m based in Faridabad and open to conversations about associate product management, AI products and business analysis.</p>
+        <div className="actions">
+          <a className="email" href={"mailto:" + siteConfig.email}>{siteConfig.email} <ArrowUpRight /></a>
+          <External href={siteConfig.linkedin}>LinkedIn</External>
+          <External href={siteConfig.github}>GitHub</External>
         </div>
       </div>
     </section>
