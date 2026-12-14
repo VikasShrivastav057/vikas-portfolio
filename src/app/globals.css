@@ -93,6 +93,9 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); letter-spacing: -.035em; line-heigh
 .hero .lead { text-wrap: pretty; }
 .hero .lead strong { display: inline-block; }
 .hero .actions { margin-top: 2rem; gap: .9rem; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 0 1.55rem; margin-top: .8rem; }
+.profile-links .inline-link { gap: .45rem; font-size: .915rem; text-decoration: none; }
+.profile-links svg:last-of-type { width: .9rem; height: .9rem; }
 .skyline { margin: 1.5rem 0 0; mix-blend-mode: multiply; }
 .skyline img {
   width: 100%;

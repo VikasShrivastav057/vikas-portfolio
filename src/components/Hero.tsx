@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { ArrowDownRight, MapPin } from "lucide-react";
-import { DownloadResume } from "./Links";
+import { ArrowDownRight, Github, Linkedin, MapPin } from "lucide-react";
+import { DownloadResume, External } from "./Links";
 import { siteConfig } from "@/lib/data";
 
 export default function Hero() {
@@ -17,6 +17,10 @@ export default function Hero() {
           <a className="button solid" href="#projects">Explore work <ArrowDownRight /></a>
           <DownloadResume />
         </div>
+        <nav className="profile-links" aria-label="Professional profiles">
+          <External href={siteConfig.linkedin}><Linkedin aria-hidden="true" />LinkedIn</External>
+          <External href={siteConfig.github}><Github aria-hidden="true" />GitHub</External>
+        </nav>
       </div>
       <figure className="skyline">
         <Image src="/work/delhi.webp" alt="" width={1250} height={833} sizes="(max-width: 740px) 92vw, (max-width: 1400px) 49vw, 675px" priority />
