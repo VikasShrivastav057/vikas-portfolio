@@ -93,6 +93,7 @@ const chapters: Chapter[] = [
     id: "materials", label: "Project materials", title: "Explore the project",
     body: <>
       <p>The graduation deck documents an earlier Delhi NCR checkout. The current prototype extends the same booking preview to other cities.</p>
+      <Reading title="AI Product Management &amp; Technical Handbook"><p>An AI-assisted, source-audited companion to this case study covering review extraction, the actual recommendation architecture, evaluation, deployment and a separate vector-RAG learning tutorial. It distinguishes verified implementation from reconstructed code and proposed improvements.</p><Resources links={[["Read the technical handbook", "/resources/urban-company-ai-pm-handbook.html"]]} /></Reading>
       <Resources links={[["Graduation deck (Canva)", urban.deck], ["Source code", urban.repo], ["Research notes", urban.research], ["Test history", urban.log]]} />
     </>,
   },
@@ -104,5 +105,5 @@ export default function UrbanCase() {
     introduction="Could simpler service selection help more customers complete a second booking within 90 days? I tested a guide that starts with a household problem."
     role="I investigated repeat needs, prioritized selection friction and used AI-assisted development to build and refine the prototype. This was independent fellowship work."
     evidence="1,500 public reviews, 20 survey entries, 12 interview records and seven reported prototype tests. Retention lift remains a hypothesis."
-    links={[["Try the live MVP", urban.demo], ["Explore the research dashboard", urban.engine]]} chapters={chapters} />;
+    links={[["Try the live MVP", urban.demo], ["Explore the research dashboard", urban.engine], ["Read the technical handbook", "/resources/urban-company-ai-pm-handbook.html"]]} chapters={chapters} />;
 }
