@@ -90,6 +90,8 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); letter-spacing: -.035em; line-heigh
 .hero h1 { margin: 1.4rem 0 1.65rem -.055em; font-size: clamp(4rem, 8.05vw, 7.05rem); line-height: .98; font-weight: 800; letter-spacing: -.068em; }
 .lead { max-width: 46ch; font-size: clamp(1.05rem, 1.32vw, 1.21rem); letter-spacing: -.016em; line-height: 1.65; color: #444640; }
 .lead strong { color: var(--ink); font-weight: 750; }
+.hero .lead { text-wrap: pretty; }
+.hero .lead strong { display: inline-block; }
 .hero .actions { margin-top: 2rem; gap: .9rem; }
 .skyline { margin: 1.5rem 0 0; mix-blend-mode: multiply; }
 .skyline img {
@@ -282,7 +284,7 @@ footer :focus-visible, .contact :focus-visible { outline-color: #ff996e; }
   .hero { padding-block: 2.65rem 2rem; }
   .hero h1 { font-size: clamp(3.35rem, 15.75vw, 5.8rem); margin-block: 1.15rem; line-height: 1; }
   .availability { font-size: clamp(.76rem, 3.14vw, .875rem); }
-  .hero .lead { max-width: 54ch; text-wrap: pretty; font-size: 1.025rem; }
+  .hero .lead { max-width: 54ch; font-size: 1.025rem; }
   .hero .actions { margin-top: 1.5rem; }
   .hero .button { padding: .78rem .87rem; font-size: .86rem; gap: .35rem; }
   .skyline { margin: 2rem auto 0; width: min(100%, 30rem); }

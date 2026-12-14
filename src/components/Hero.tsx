@@ -7,7 +7,7 @@ export default function Hero() {
   return (
     <section id="home" className="wrap hero" aria-labelledby="name">
       <div className="intro">
-        <p className="availability"><span />Open to product, AI and business analysis roles</p>
+        <p className="availability"><span />Open to product &amp; business analyst roles</p>
         <h1 id="name">Vikas<br />Shrivastav<span className="dot">.</span></h1>
         <p className="lead">
           I’m a requirements analyst and technical recruiter pursuing <strong>AI Product Manager</strong> and <strong>Prompt Engineer</strong> roles.
