@@ -3,7 +3,7 @@ import { talent } from "@/lib/projects";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta(talent.href, "TalentRank AI · Recruiting workflows",
-  "An independent product study on translating a technical job description into evidence a recruiter can verify.");
+  "Explore how TalentRank AI turns technical requirements into résumé evidence and follow-up questions, with a Salesforce CRM reporting example.");
 
 const chapters: Chapter[] = [
   {
@@ -23,6 +23,22 @@ const chapters: Chapter[] = [
         <li>Keep a candidate profile reusable across jobs. Recalculate the match against each role and preserve the review history.</li>
         <li>When a file fails, expose its status and let the user retry it without duplicating successful uploads.</li>
       </ul>
+    </>,
+  },
+  {
+    id: "salesforce", label: "Salesforce CRM", title: "What does “Salesforce experience” mean for this role?",
+    body: <>
+      <p>Consider a team that wants a Tableau report showing the value of open sales opportunities for each Salesforce account. A résumé that lists both tools leaves an important question open. Did the person build the dashboard, prepare the data or own both steps?</p>
+      <h3>Questions for the client</h3>
+      <ul>
+        <li>Which opportunity stages count as open, and which amount should the report total?</li>
+        <li>Should an account with no open opportunities appear with a zero balance?</li>
+        <li>Who needs to see individual deals, and who only needs the total?</li>
+      </ul>
+      <Reading title="Example acceptance check">
+        <p>An account has two open opportunities worth ₹40,000 and ₹60,000, plus one closed deal worth ₹25,000. The report should show two open deals totaling ₹1,00,000 for that account.</p>
+      </Reading>
+      <p><strong>Recruiter follow-up.</strong> “How did you link Account and Opportunity records, and how did you check that each deal was counted once?” I’d flag that question for review if the résumé only mentioned dashboards.</p>
     </>,
   },
   {

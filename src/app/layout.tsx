@@ -9,7 +9,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   ...pageMeta("/", siteConfig.name + " | " + siteConfig.title,
-    "Requirements analyst and technical recruiter moving into product management. Explore Vikas’s NextLeap research, AI prototypes, case studies and résumé."),
+    "Explore Vikas Shrivastav’s AI product management, prompt engineering and business analysis projects, including Salesforce CRM requirements and AI evaluation."),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -19,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: siteConfig.name,
     url: siteConfig.url,
     jobTitle: "Requirement Analyst & Lead Technical Recruiter",
+    knowsAbout: ["Requirements analysis", "AI product management", "Prompt engineering", "Salesforce CRM fundamentals", "AI evaluation"],
     sameAs: [siteConfig.linkedin, siteConfig.github],
   };
   return (
