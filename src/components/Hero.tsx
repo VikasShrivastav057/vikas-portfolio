@@ -10,7 +10,7 @@ export default function Hero() {
         <p className="availability"><span aria-hidden="true" />Open to {siteConfig.targetRoles} roles</p>
         <h1 id="name">Vikas<br />Shrivastav<span className="dot">.</span></h1>
         <p className="lead">
-          I’m a requirements analyst and technical recruiter. I use <strong>prompt engineering</strong> to build and test AI tools that help people choose a service, verify a fact or review a résumé.
+          I’m a <strong>Requirement Analyst</strong> with a technical recruitment background, focused on AI product management, generative AI and prompt engineering. Explore my hands-on work in AI product discovery, RAG and LLM evaluation.
         </p>
         <div className="actions">
           <a className="button solid" href="#projects">Explore work <ArrowDownRight /></a>
