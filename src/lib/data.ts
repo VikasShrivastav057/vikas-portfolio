@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Vikas Shrivastav",
-  title: "AI Product Management, AI Business Analysis & Prompt Engineering",
+  title: "Requirement Analyst | AI Product Management, Generative AI & Prompt Engineering",
   targetRoles: "AI Product Manager, AI Business Analyst and Prompt Engineer",
   url: "https://vikas-portfolio-black-theta.vercel.app",
   email: "vikas.shrivastav524@gmail.com",
@@ -20,17 +20,18 @@ export const navLinks = [
 
 export const experience = [
   {
-    role: "Requirement Analyst & Lead Technical Recruiter",
+    role: "Requirement Analyst",
     company: "Global Touchpoints Inc",
     period: "Feb 2024 – Present",
     highlights: [
-      "Meet with clients and project teams to understand the business need behind each technical role.",
-      "Clarify responsibilities, separate essential skills from preferences and turn those decisions into screening criteria.",
-      "Revisit criteria with stakeholders as requirements change. Lead recruiting and interview candidates for in-house projects.",
+      "Engage with clients and project stakeholders to understand business needs, technical requirements and expected outcomes.",
+      "Translate role discussions into structured requirements, distinguishing essential capabilities from preferred skills.",
+      "Research technology and domain requirements to clarify expectations and support evidence-based candidate evaluation.",
+      "Refine requirements and screening criteria as stakeholder needs evolve; coordinate technical recruitment and interviews for in-house projects.",
     ],
   },
   {
-    role: "Technical Recruiter",
+    role: "US IT Recruiter",
     company: "Vaspire Technologies",
     period: "Mar 2021 – Nov 2023",
     highlights: [
