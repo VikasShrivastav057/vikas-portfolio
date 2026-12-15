@@ -7,7 +7,7 @@ export const siteConfig = {
   linkedin: "https://www.linkedin.com/in/vikas057/",
   github: "https://github.com/VikasShrivastav057",
   location: "Faridabad, Haryana",
-  resumePath: "/vikas-shrivastav-resume.pdf?v=20261215",
+  resumePath: "/vikas-shrivastav-resume.pdf?v=20261215-mamsys",
   resumeFilename: "Vikas-Shrivastav-Resume.pdf",
 };
 
@@ -55,7 +55,7 @@ export const experience = [
   {
     role: "US IT Recruiter",
     company: "Mamsys",
-    period: "Oct 2018 – Aug 2020",
+    period: "Oct 2019 – Aug 2020",
     highlights: [
       "Supported technical recruitment for US IT roles through candidate sourcing and initial screening.",
       "Reviewed résumés against job descriptions and identified relevant technical qualifications and experience.",
