@@ -24,10 +24,11 @@ export const experience = [
     company: "Global Touchpoints Inc",
     period: "Feb 2024 – Present",
     highlights: [
-      "Engage with clients and project stakeholders to understand business needs, technical requirements and expected outcomes.",
-      "Translate role discussions into structured requirements, distinguishing essential capabilities from preferred skills.",
-      "Research technology and domain requirements to clarify expectations and support evidence-based candidate evaluation.",
-      "Refine requirements and screening criteria as stakeholder needs evolve; coordinate technical recruitment and interviews for in-house projects.",
+      "Conduct requirement discussions with clients and project stakeholders to understand business objectives, technical needs and expected deliverables.",
+      "Translate discussions into structured requirements and define must-have skills, preferred capabilities and evaluation criteria.",
+      "Identify gaps and ambiguities in requirements, clarify expectations with stakeholders and research relevant technologies and domains.",
+      "Coordinate technical screening and interview workflows for in-house projects, aligning candidate experience with project requirements.",
+      "Track requirement changes, communicate updates and support stakeholder decisions throughout the recruitment lifecycle.",
     ],
   },
   {
@@ -35,20 +36,31 @@ export const experience = [
     company: "Vaspire Technologies",
     period: "Mar 2021 – Nov 2023",
     highlights: [
-      "Recruited for technical roles, maintained candidate records and coordinated interviews, onboarding and training.",
+      "Reviewed technical job requirements and identified relevant skills and experience for US IT recruitment.",
+      "Sourced and screened technical candidates, assessing their profiles against role requirements.",
+      "Coordinated interviews, maintained candidate records and supported communication throughout the recruitment process.",
+      "Supported onboarding and training activities and collaborated with colleagues to manage recruitment priorities.",
     ],
   },
   {
     role: "US IT Recruiter",
     company: "IDC Technologies Solution Pvt Ltd",
     period: "Sep 2020 – Feb 2021",
-    highlights: [],
+    highlights: [
+      "Supported US IT recruitment by reviewing job requirements and identifying suitable technical candidate profiles.",
+      "Assessed candidate experience against technical skills and role expectations, supporting candidate shortlisting.",
+      "Communicated with candidates and supported interview coordination and recruitment follow-ups.",
+    ],
   },
   {
     role: "US IT Recruiter",
     company: "Mamsys",
     period: "Oct 2018 – Aug 2020",
-    highlights: [],
+    highlights: [
+      "Supported technical recruitment for US IT roles through candidate sourcing and initial screening.",
+      "Reviewed résumés against job descriptions and identified relevant technical qualifications and experience.",
+      "Maintained candidate communication and supported interview scheduling and recruitment follow-ups.",
+    ],
   },
 ];
 
