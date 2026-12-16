@@ -3,11 +3,13 @@ export const siteConfig = {
   title: "Requirement Analyst | AI Product Management, Generative AI & Prompt Engineering",
   targetRoles: "AI Product Manager, AI Business Analyst and Prompt Engineer",
   url: "https://vikas-portfolio-black-theta.vercel.app",
-  email: "vikas.shrivastav524@gmail.com",
+  email: "Vikas.Shrivastav524@gmail.com",
+  phone: "+91 9717618564",
+  phoneHref: "tel:+919717618564",
   linkedin: "https://www.linkedin.com/in/vikas057/",
   github: "https://github.com/VikasShrivastav057",
   location: "Faridabad, Haryana",
-  resumePath: "/vikas-shrivastav-resume.pdf?v=20261215-mamsys",
+  resumePath: "/vikas-shrivastav-resume.pdf?v=20261216-contact",
   resumeFilename: "Vikas-Shrivastav-Resume.pdf",
 };
 
