@@ -9,6 +9,9 @@ export default function Footer() {
       <div className="wrap footer-row">
         <span>© {new Date().getFullYear()} {siteConfig.name}</span>
         <div className="actions">
+          <Link prefetch={false} className="inline-link" href="/#projects">Work</Link>
+          <Link prefetch={false} className="inline-link" href="/#skills">Skills</Link>
+          <Link prefetch={false} className="inline-link" href="/#resume">Experience</Link>
           <External href={siteConfig.linkedin}>LinkedIn</External>
           <External href={siteConfig.github}>GitHub</External>
           <Link prefetch={false} className="inline-link" href="/#contact">Contact</Link>
@@ -18,3 +21,4 @@ export default function Footer() {
     </footer>
   );
 }
+
