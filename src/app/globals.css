@@ -499,3 +499,157 @@ footer :focus-visible, .contact :focus-visible { outline-color: #ff996e; }
   .owl-art { height: clamp(20rem,85vw,29rem) !important; object-position: 87% 38%; }
   .owl-shade { background: linear-gradient(180deg,transparent 0%,#09191e12 20%,#09191e 52%,#09191e 100%); }
 }
+
+/* Nightwatch — continuous portfolio theme, including all case studies. */
+:root {
+  --paper: #0a171b;
+  --ink: #f4efe5;
+  --muted: #bfcfc9;
+  --rule: #314a46;
+  --orange: #e4bb75;
+  --link: #e4bb75;
+  --surface: #112724;
+  --surface-raised: #19332d;
+}
+html { color-scheme: dark; }
+body {
+  background: radial-gradient(ellipse at 95% 12%, #1a39302d, transparent 46%),
+              radial-gradient(ellipse at 0% 60%, #1e413b36, transparent 38%),
+              #0a171b;
+}
+:focus-visible, footer :focus-visible, .contact :focus-visible { outline-color: #e4bb75; }
+::selection { color: #10221f; background: #e4bb75; }
+.site-header { background: #0c201bea; backdrop-filter: blur(16px); border-color: #46615855; }
+.nav-items a { transition: color .18s ease; }
+.monogram span { color: var(--orange); }
+.section h2, .toolkit-heading h2, .contact h2, .study-hero h1, .missing h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400; letter-spacing: -.045em;
+}
+.section h2, .toolkit-heading h2 { font-size: clamp(2.4rem,4vw,3.9rem); }
+.section { border-color: var(--rule); }
+.eyebrow, .brief dt { color: #dfbf8a; }
+.lead, .prose { color: var(--muted); }
+.solid, .filters button[aria-pressed=true] { background: #e4bb75; color: #10221f; border-color: #e4bb75; }
+.secondary, .menu-toggle { background: #102724; border-color: #61766d; color: #f5efe3; }
+.inline-link { text-decoration-color: #9e825c; }
+.inline-link svg, .credential svg { color: #e4bb75; }
+.solid svg { color: inherit; }
+.about { position: relative; padding-block: clamp(3.8rem,7vw,6.25rem); }
+.about .eyebrow { margin-bottom: 1rem; }
+.approach-grid { gap: 1.25rem; }
+.approach-grid article {
+  background: linear-gradient(145deg,#19342e,#102522); border: 1px solid #39574d; border-top: 2px solid #d3a765;
+  border-radius: 1rem; padding: clamp(1.3rem,2.8vw,2rem);
+}
+.approach-grid h3 { color: #f7e6c9; }
+.work { padding-block: clamp(3.5rem,6vw,5.8rem); }
+.filters button { background: #142a27; color: #e6eae4; border-color: #46635a; }
+.filters button[aria-pressed=true] { color: #10221f; background: #e4bb75; border-color: #e4bb75; }
+.filters button[aria-pressed=true] svg { color: #10221f; }
+.filter-count { background: #253f37; color: #e6eae4; }
+.filters button[aria-pressed=true] .filter-count { color: #10221f; background: #533e2622; }
+.urban { --tint: #224a40; }
+.facts { --tint: #1c483e; }
+.voice { --tint: #4b392a; }
+.talent { --tint: #253e49; }
+.lab { --tint: #3f4030; }
+.work-card, .skill-example { background: linear-gradient(150deg,#1a332e,#102320); border: 1px solid #3c594e; box-shadow: 0 16px 40px -28px #000; }
+.work-art { background: radial-gradient(ellipse at 50% 55%,var(--tint),#0d211e); border-bottom: 1px solid #3c594e; }
+.featured { background: linear-gradient(120deg,#1a352e,#101f20); }
+.featured .work-art { background: transparent; border-bottom: 0; }
+.featured .eyebrow, .by-role .eyebrow { color: #dfbf8a; }
+.featured .work-copy > p:not(.eyebrow), .work-copy p:not(.eyebrow) { color: var(--muted); }
+.featured .inline-link:first-child { background: #e4bb75; color: #10221f; }
+.featured .inline-link:first-child svg { color: #10221f; }
+.evidence { color: #f0c985; }
+.evidence span { padding: .35rem .7rem; border: 1px solid #5d6854; border-radius: .4rem; background: #142925; }
+.preview-window, .sample { background: #0e211f; color: #f0eee5; border: 1px solid #5d7368; box-shadow: 0 20px 40px #0006; }
+.preview-window img { border-radius: .45rem; }
+.sample small { color: #c1d8d0; }
+.answer small { color: #a5dabe; }
+.review b { color: #d9bc7d; }
+.lesson span,.review span { border-color: #35544a; }
+mark { color: #162421; background: #e4bb75; }
+.skill-icon { color: #e4bb75; border: 1px solid #597267; }
+.skill-source { color: #dfbf8a; }
+.card-link:focus-visible::after { outline-color: #e4bb75; }
+.toolkit-band {
+  background: radial-gradient(ellipse at 10% 10%,#254a3d80,transparent 55%),#102522;
+  border-block: 1px solid #345248;
+}
+.toolkit-card { background: linear-gradient(145deg,#1b3a31,#102522); }
+.toolkit-card li { background: #0f2421; }
+.evidence-grid a { border: 1px solid #38594d; border-radius: .8rem; padding: 1.15rem; background: #132c26; }
+.resume { padding-block: clamp(3.5rem,6vw,5.8rem); }
+.timeline > li { border-left-color: #597267; }
+.timeline > li::before { background: #a9c6b3; }
+.timeline > li:first-child::before { background: #e4bb75; box-shadow: 0 0 0 4px #634f2e75; }
+.timeline li > div h3 { color: #f8ebd2; }
+.timeline span { color: #bfcfc9; }
+.job-role { color: #e4bb75; }
+.education { background: #122925; border: 1px solid #39574d; border-radius: 1rem; padding: 1.4rem; }
+.credentials { padding-block: clamp(3.5rem,6vw,5.5rem); }
+.credentials ul { gap: .9rem 1.1rem; }
+.credentials li { border: 1px solid #3a584e; border-radius: .85rem; background: #132b26; }
+.credential { padding: 1.15rem; text-decoration: none; }
+.credential .format { color: #e4bb75; }
+.contact {
+  background: linear-gradient(90deg,#0b1d1ce8 30%,#102b25c4 75%),url("/work/night-owl.webp") center 64%/cover no-repeat;
+  border-top: 1px solid #486057;
+}
+.contact p, .footer-row, .footer-row .inline-link { color: #dae2d9; }
+footer { background: #091a19; }
+.footer-row { border-color: #3a554b; }
+/* Project case-study templates: readable on midnight surfaces. */
+.study { padding-top: 2rem; }
+.study-hero {
+  border-radius: 1.25rem; margin-top: 1.2rem; padding: clamp(1.4rem,4vw,3.5rem);
+  background: linear-gradient(90deg,#102926f5 20%,#0c211edb 78%),url("/work/night-owl.webp") right 45%/cover no-repeat;
+  border: 1px solid #425d51;
+}
+.study-hero .lead { color: #d5e0d8; }
+.study-hero h1 { color: #f7e8cb; }
+.study-hero .actions { margin-bottom: 2rem; }
+.brief { background: #0b201edb; border: 1px solid #496357; gap: 1.5rem; }
+.brief dd { color: #d4dfd7; }
+.chapters { background: #112925; padding: 1rem; margin: 0; border: 1px solid #3a584d; border-radius: .9rem; }
+.chapters a { color: #cbdcd2; }
+.chapters a:hover { color: #e4bb75; }
+.chapters-body h2 { color: #f6e8cb; }
+.chapters-body h3 { color: #f3dfbc; }
+.choices div, .insight, .example-screens { color: #dbe4dc; background: #132c26; border: 1px solid #416054; }
+.choices div:first-child { background: #213b31; border-color: #7d7757; }
+.insight { border-left: 3px solid #e4bb75; }
+.figures strong { color: #e4bb75; }
+.flow li { color: #dce5dc; border-color: #e4bb75; }
+.prose code { color: #efd19b; background: #18382f; padding: .1rem .35rem; border-radius: .25rem; }
+.study-end { border-color: #3a584d; }
+@media (hover:hover) {
+  .button:hover, .menu-toggle:hover, .filters button:hover, .featured .inline-link:first-child:hover {
+    background: #f6d998; color: #142722; border-color: #f6d998;
+  }
+  .button:hover svg, .filters button:hover svg { color: #142722; }
+  .work-card:hover,.skill-example:hover,.credentials li:hover { border-color: #a88a59; }
+  .work-card:hover h3, .inline-link:hover, .credential:hover,.skill-example:hover .skill-source, footer .inline-link:hover,.contact a:hover { color: #efd09a; }
+}
+@media (max-width: 760px) {
+  .section h2,.toolkit-heading h2 { font-size: clamp(2.2rem,9vw,3rem); }
+  .work .section-top h2 { font-size: clamp(1.7rem,7.5vw,2.35rem); }
+  .featured .work-art { border-bottom: 1px solid #3c594e; }
+  .featured .work-copy { padding-top: 1.4rem; }
+  .credentials ul { gap: .75rem; }
+  .credential { padding: 1rem; }
+  .study-hero { padding: 1.25rem; }
+  .study-hero h1 { overflow-wrap: anywhere; }
+  .chapters { padding: .9rem; }
+  .contact { background-position: 75% center; }
+  .owl-content .actions .button { font-size: .85rem; padding-inline: .9rem; }
+}
+@media print {
+  html { color-scheme: light; }
+  :root { --paper: #fff; --ink: #14221e; --muted: #333; --orange: #88531e; --link: #88531e; --rule: #ccc; }
+  body { color: #14221e; background: white; }
+  .study-hero,.brief,.choices div,.insight,.example-screens,.work-card,.skill-example { color: #14221e; background: white; border-color: #ccc; }
+  .study-hero h1,.study-hero .lead,.brief dd,.chapters-body h2,.chapters-body h3,.prose,.flow li,.work-copy p:not(.eyebrow) { color: #14221e; }
+}
