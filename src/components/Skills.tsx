@@ -1,12 +1,15 @@
 import Link from "next/link";
-import { ArrowUpRight, Compass, ChartNoAxesCombined, LayoutTemplate, BrainCircuit, ListChecks, Wrench, MonitorSmartphone } from "lucide-react";
+import { ArrowUpRight, Compass, ChartNoAxesCombined, LayoutTemplate, BrainCircuit, ListChecks, Wrench, MonitorSmartphone, Map, Target, FileText } from "lucide-react";
 import { mutualFunds, urban } from "@/lib/nextleap";
 import { talent } from "@/lib/projects";
 
 const toolkit = [
-  { title: "Product discovery & strategy", Icon: Compass, items: ["User research", "Personas", "Journey mapping", "Problem framing", "Opportunity sizing", "MVP definition", "Prioritisation", "PRDs", "Product roadmaps"] },
-  { title: "Business analysis & delivery", Icon: ListChecks, items: ["Requirements gathering", "Stakeholder alignment", "Agile / Scrum", "User stories", "Acceptance criteria", "Backlog fundamentals", "Sprint planning", "Dependency tracking", "Release readiness"] },
-  { title: "Growth & analytics", Icon: ChartNoAxesCombined, items: ["KPI trees", "Dashboards", "User segmentation", "Funnel analysis", "Cohort retention", "Activation metrics", "In-app nudges", "Success metrics", "Analytical problem solving"] },
+  { title: "Product management & strategy", Icon: Map, items: ["Product vision", "Product strategy", "Product lifecycle", "MVP definition", "Product roadmaps", "Feature prioritisation", "RICE framework", "Impact vs effort", "Product requirements", "Go-to-market fundamentals"] },
+  { title: "Product discovery", Icon: Compass, items: ["User research", "Customer interviews", "Surveys", "Competitive analysis", "Market research", "Personas", "Journey mapping", "Pain point analysis", "Problem framing", "Opportunity sizing", "Hypothesis validation", "Jobs to be Done"] },
+  { title: "Business objectives & outcomes", Icon: Target, items: ["Business goal definition", "Customer value", "OKRs", "North Star metrics", "KPI trees", "Success criteria", "Business impact", "Outcome-based prioritisation", "ROI fundamentals", "Risk & trade-offs", "Stakeholder alignment"] },
+  { title: "Product & business documentation", Icon: FileText, items: ["PRDs", "BRDs", "FRDs", "User stories", "Acceptance criteria", "Process flows", "Scope & constraints", "Requirements traceability", "Meeting notes", "Decision logs", "Research summaries", "Evidence logs"] },
+  { title: "Business analysis & delivery", Icon: ListChecks, items: ["Requirements gathering", "Stakeholder alignment", "Agile / Scrum", "Requirement clarification", "Process analysis", "Backlog fundamentals", "Sprint planning", "Dependency tracking", "Release readiness"] },
+  { title: "Growth & analytics", Icon: ChartNoAxesCombined, items: ["Dashboards", "Product metrics", "User segmentation", "Funnel analysis", "Cohort retention", "Activation metrics", "In-app nudges", "Success metrics", "Analytical problem solving"] },
   { title: "Design & validation", Icon: LayoutTemplate, items: ["Figma", "Wireframing", "User flows", "AI-assisted prototyping", "Hypothesis formulation", "A/B testing", "Guardrails", "User acceptance testing"] },
   { title: "AI & automation", Icon: BrainCircuit, items: ["Prompt engineering", "Context engineering", "Generative AI", "LLM evaluation", "RAG", "Embeddings", "Source grounding", "Workflow automation", "Human-in-the-loop review"] },
   { title: "Tools used in projects", Icon: MonitorSmartphone, items: ["ChatGPT", "Figma", "Canva", "Google Colab", "GitHub", "Streamlit", "Vercel", "Ollama", "ChromaDB", "Sentence Transformers"] },
@@ -19,6 +22,9 @@ const examples = [
   { title: "AI product management", detail: "Define repeat-booking metrics and recommendation guardrails.", href: urban.href + "#measurement" },
   { title: "Prompt engineering", detail: "Guide source selection and insufficient-evidence responses.", href: mutualFunds.href + "#prompt-engineering" },
   { title: "AI product discovery", detail: "Compare interviews with patterns in public reviews to prioritise a prototype.", href: urban.href + "#priorities" },
+  { title: "Business objective definition", detail: "Connect the 90-day repeat-booking objective to measurable product outcomes.", href: urban.href + "#goal" },
+  { title: "Product discovery & prioritisation", detail: "Use customer research and prioritisation to select a testable solution.", href: urban.href + "#priorities" },
+  { title: "Documentation & research evidence", detail: "Review the supporting research, evidence log and project materials.", href: urban.href + "#materials" },
   { title: "AI evaluation", detail: "Test when an assistant should answer, clarify or decline.", href: mutualFunds.href + "#validation" },
 ];
 
@@ -32,7 +38,7 @@ export default function Skills() {
         </div>
         <div className="toolkit-grid">
           {toolkit.map(({ title, Icon, items, learning }) => (
-            <article key={title} className="toolkit-card">
+            <article key={title} className="toolkit-card" style={learning ? { gridColumn: "1 / -1" } : undefined}>
               <Icon aria-hidden="true" />
               <h3>{title}</h3>
               {learning && <p className="learning-note">Exploring and building familiarity</p>}
