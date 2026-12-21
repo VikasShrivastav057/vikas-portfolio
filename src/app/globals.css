@@ -737,7 +737,6 @@ footer { background: #091a19; }
    independent of the document's scrolling content and of every route. */
 :root {
   --scene-header: 4.85rem;
-  --scene-rail: clamp(17rem, 29vw, 34rem);
 }
 body { background: #0a171b; isolation: isolate; }
 .nightwatch-scene {
@@ -771,52 +770,51 @@ body { background: #0a171b; isolation: isolate; }
 }
 .scene-top-link svg { width: 17px; height: 17px; }
 .scene-top-link:hover { background: #e4bb75; color: #102522; }
-@media (min-width: 1000px) {
-  #main-content, footer {
-    width: calc(100% - var(--scene-rail));
-    --pad: clamp(1.8rem,3.4vw,4.6rem);
-  }
+/* Full-width foreground: the fixed owl sits behind the entire scrolling page,
+   not in a reserved column. More opaque surfaces sit behind long-form text. */
+@media screen and (min-width: 1000px) {
+  #main-content, footer { width: 100%; }
+  #main-content .wrap, footer .wrap { --pad: clamp(1.8rem,4.2vw,5rem); }
   .owl-content .intro { width: min(100%,42rem); }
   .owl-content h1 { font-size: clamp(4.35rem,7.1vw,7.25rem); }
   .owl-content .lead { max-width: 47ch; }
-  .owl-caption { right: 0; color: #d3dccc; }
-  .proof-band,.toolkit-band,.contact { border-right: 1px solid #436258; }
-  .section { border-top-color: #486158aa; }
-  .work .section-top { align-items: flex-start; gap: 1.2rem; }
-  .work .filters { width: 100%; }
-  .toolkit-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .toolkit-card:last-child { grid-column: 1/-1; }
-  .by-role,.skill-examples { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .evidence-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .split { grid-template-columns: minmax(0,.76fr) minmax(0,1.25fr); gap: clamp(1.75rem,3.5vw,3.5rem); }
-  .section h2,.toolkit-heading h2 { font-size: clamp(2.35rem,3.6vw,3.6rem); }
-  .reading { grid-template-columns: minmax(10rem,24%) minmax(0,1fr); gap: 1.9rem; }
-  .study-hero,.work-card,.approach-grid article,.toolkit-card { box-shadow: 0 15px 45px -28px #0008; }
-  .proof-item { padding-inline: clamp(.8rem,1.15vw,1.2rem); }
-  .proof-number { font-size: clamp(2.2rem,3vw,3.5rem); }
-  .proof-item strong { font-size: .83rem; }
-  .proof-item small { font-size: .73rem; }
-  footer .footer-row { flex-direction: column; align-items: flex-start; }
-  footer .footer-row .actions { gap: .2rem 1.15rem; }
+  .owl-caption { right: 31%; color: #d3dccc; }
+  .proof-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .proof-item { padding-inline: clamp(1rem,2vw,1.9rem); }
+  .proof-item:first-child { padding-left: 0; }
+  .proof-band, .toolkit-band, .contact { border-right: 0; }
+  .toolkit-card:last-child { grid-column: auto; }
+  .section h2, .toolkit-heading h2 { font-size: clamp(2.4rem,4vw,3.9rem); }
+  .reading { grid-template-columns: minmax(13.5rem,24%) minmax(0,1fr); }
+  .chapters-body { min-width: 0; }
 }
-@media (min-width: 1000px) and (max-width: 1220px) {
-  .featured { display:flex; align-items: stretch; flex-direction: column; }
-  .featured .work-art { order: 0; padding: 1.3rem; }
-  .featured .work-copy { padding: 1.6rem; }
-  .by-role .work-card { display: flex; flex-direction: column; }
-  .by-role .work-art { border-radius: 1.5rem 1.5rem 0 0; }
-  .proof-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .proof-item { border-bottom: 1px solid #3d584d; padding: 1.15rem; min-height: 7rem; }
-  .proof-item:nth-child(odd) { padding-left: 0; }
-  .proof-item:nth-child(even) { border-right: 0; }
-  .proof-item:nth-child(n+3) { border-bottom: 0; }
-  .reading { grid-template-columns: minmax(0,1fr); }
-  .chapters { position: static; max-height: none; }
-  .chapters ul { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .chapters a { padding: .3rem .7rem; border: 1px solid #3b5a50; border-radius: 2rem; font-size: .85rem; }
-}
-@media (min-width: 1600px) {
-  .toolkit-grid,.evidence-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+@media screen {
+  /* Transparent backgrounds rather than an opaque right-hand sidebar. */
+  .proof-band { background: linear-gradient(105deg,#142e28e8,#102522b8); }
+  .toolkit-band { background: linear-gradient(105deg,#10252270,#10252240); }
+  .contact { background: linear-gradient(105deg,#102522e8,#102b25ad); }
+  footer { background: #091a19c9; }
+  .work-card, .featured, .skill-example, .toolkit-card, .approach-grid article,
+  .evidence-grid a, .credentials li, .education, .related-card {
+    background: linear-gradient(140deg,#17352edb,#0c211db8);
+    border-color: #69938470;
+    box-shadow: 0 16px 45px -28px #000a;
+  }
+  .work-card:not(.featured) .work-art {
+    background: radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--tint) 75%,transparent),#0d211e70);
+  }
+  .study-hero, .brief, .chapters, .choices div, .insight, .example-screens {
+    background: linear-gradient(130deg,#15312be6,#0c211dc9);
+  }
+  .about > .prose, .resume .timeline, .chapters-body {
+    background: #0a1f1be0;
+    border: 1px solid #55776a70;
+    border-radius: 1rem;
+    padding: clamp(1.25rem,2.5vw,2.5rem);
+  }
+  .section h2,.toolkit-heading,.proof-item,.contact h2,.contact p,.owl-caption {
+    text-shadow: 0 2px 8px #071714, 0 1px 2px #071714;
+  }
 }
 @media (max-width: 999px) {
   .nightwatch-vignette {
