@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowDownRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { DownloadResume, External } from "./Links";
 import { siteConfig } from "@/lib/data";
@@ -6,8 +5,6 @@ import { siteConfig } from "@/lib/data";
 export default function Hero() {
   return (
     <section id="home" className="owl-hero" aria-labelledby="name">
-      <Image className="owl-art" src="/work/night-owl.webp" alt="" fill sizes="100vw" priority />
-      <div className="owl-shade" aria-hidden="true" />
       <div className="wrap owl-content">
         <div className="intro">
           <p className="hero-kicker">AI PRODUCT MANAGEMENT · BUSINESS ANALYSIS · PROMPT ENGINEERING</p>
@@ -28,4 +25,5 @@ export default function Hero() {
     </section>
   );
 }
+
 

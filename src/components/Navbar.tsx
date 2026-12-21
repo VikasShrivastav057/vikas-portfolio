@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Menu, X } from "lucide-react";
 import { navLinks } from "@/lib/data";
 
 export default function Navbar() {
@@ -58,6 +58,7 @@ export default function Navbar() {
   }, [open]);
 
   return (
+    <>
     <header className="site-header">
       <button type="button" className="skip" onClick={() => {
         window.location.hash = "main-content";
@@ -83,6 +84,9 @@ export default function Navbar() {
       </nav>
       <div className="page-progress" aria-hidden="true"><span style={{ width: progress + "%" }} /></div>
     </header>
+    {progress > 7 && <a href="#main-content" className="scene-top-link" aria-label="Back to top"><ArrowUp aria-hidden="true" /> <span>Back to top</span></a>}
+    </>
   );
 }
+
 

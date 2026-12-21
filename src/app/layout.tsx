@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import NightwatchScene from "@/components/NightwatchScene";
 import Footer from "@/components/Footer";
 import { siteConfig } from "@/lib/data";
 import { pageMeta } from "@/lib/metadata";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
+        <NightwatchScene />
         <Navbar />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
@@ -33,3 +35,4 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+
