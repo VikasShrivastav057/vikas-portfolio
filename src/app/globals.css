@@ -495,3 +495,7 @@ footer :focus-visible, .contact :focus-visible { outline-color: #ff996e; }
 .approach-grid article { border-top: 3px solid #b16c1e; background: #ebece2; border-radius: 0 0 .8rem .8rem; padding: 1.45rem; }
 .approach-grid p { color: var(--muted); line-height: 1.65; margin-top: .55rem; font-size: .95rem; }
 @media (max-width:760px) { .approach-grid { grid-template-columns: 1fr; margin-top: 0; } }
+@media (max-width:760px) {
+  .owl-art { height: clamp(20rem,85vw,29rem) !important; object-position: 87% 38%; }
+  .owl-shade { background: linear-gradient(180deg,transparent 0%,#09191e12 20%,#09191e 52%,#09191e 100%); }
+}
