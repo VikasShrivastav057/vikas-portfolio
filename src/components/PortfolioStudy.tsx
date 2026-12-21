@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { projects } from "@/lib/projects";
 import { External } from "./Links";
 
 type Resource = [label: string, href: string];
@@ -29,6 +32,10 @@ export default function PortfolioStudy({ category, title, introduction, role, ev
   links: Resource[];
   chapters: Chapter[];
 }) {
+  const currentTitle = title === "Help Me Choose" ? "Urban Company" : title;
+  const currentIndex = projects.findIndex(project => project.title === currentTitle);
+  const next = projects[(currentIndex + 1) % projects.length];
+  const previous = projects[(currentIndex + projects.length - 1) % projects.length];
   return (
     <article>
       <header className="study-hero">
@@ -59,6 +66,19 @@ export default function PortfolioStudy({ category, title, introduction, role, ev
           ))}
         </div>
       </div>
+      <section className="related-studies" aria-labelledby="related-title">
+        <h2 id="related-title">Explore more work<span className="dot">.</span></h2>
+        <div className="related-grid">
+          {[previous, next].map(project => (
+            <Link prefetch={false} className="related-card" href={project.href} key={project.href}>
+              <span className="eyebrow">{project.category}</span>
+              <h3>{project.title}<ArrowUpRight aria-hidden="true" /></h3>
+              <p>{project.summary}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
     </article>
   );
 }
+

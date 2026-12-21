@@ -56,15 +56,26 @@ function Preview({ theme }: Pick<Project, "theme">) {
   }
 }
 
+const projectProof = {
+  urban: { status: "Tested prototype", tags: ["Discovery", "Retention", "KPI design"], evidence: "1,500 public reviews · 7 reported prototype tests" },
+  facts: { status: "Evaluated demo", tags: ["RAG", "Prompt design", "AI evaluation"], evidence: "41 reviewed facts · 66/66 browser tests" },
+  voice: { status: "UX concept", tags: ["User research", "Interaction design", "Experiment plan"], evidence: "3 coursework milestones · adoption unmeasured" },
+  talent: { status: "Independent prototype", tags: ["Requirements", "Human review", "AI matching"], evidence: "Source code and sign-in workspace · quality unmeasured" },
+  lab: { status: "Published learning app", tags: ["AI tutor", "Learning design", "Guardrails"], evidence: "52 lessons · 7 cases · learning gains unmeasured" },
+};
+
 function ProjectCard({ project, featured }: { project: Project; featured: boolean }) {
   const { category, href, title, summary, demo, demoLabel, theme } = project;
+  const proof = projectProof[theme];
   return (
     <article className={"work-card " + theme + (featured ? " featured" : "")} id={theme === "talent" ? "independent-projects-title" : undefined}>
       <div className="work-art" aria-hidden="true"><Preview theme={theme} /></div>
       <div className="work-copy">
-        <p className="eyebrow">{category}</p>
+        <div className="card-meta"><p className="eyebrow">{category}</p><span className="project-stage">{proof.status}</span></div>
         <h3><Link prefetch={false} className="card-link" href={href}>{title}</Link></h3>
         <p>{summary}</p>
+        <ul className="project-tags" aria-label="Methods">{proof.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+        {!featured && <p className="project-proof">{proof.evidence}</p>}
         {featured && (
           <div className="evidence"><span>1,500 reviews</span><span>12 interviews</span><span>7 MVP testers</span></div>
         )}
@@ -122,7 +133,7 @@ function Gallery({ selection }: { selection: string | null }) {
   return (
     <section className="wrap section work" id="projects" aria-labelledby="work-title">
       <div className="section-top">
-        <h2 id="work-title">Selected work<span className="dot">.</span></h2>
+        <div className="work-heading"><h2 id="work-title">Selected work<span className="dot">.</span></h2><p>Explore the decision, prototype and evidence behind each project.</p></div>
         <div role="group" className="filters" aria-label="Filter projects">
           {filters.map(({ id, label, count }) => (
             <button type="button" key={id} aria-pressed={id === active}
@@ -161,3 +172,4 @@ export default function Projects() {
     </Suspense>
   );
 }
+

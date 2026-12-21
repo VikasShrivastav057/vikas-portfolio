@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import Proof from "@/components/Proof";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
@@ -9,12 +10,14 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <About />
+      <Proof />
       <Projects />
+      <About />
       <Skills />
       <Resume />
       <Contact />
     </>
   );
 }
+
 

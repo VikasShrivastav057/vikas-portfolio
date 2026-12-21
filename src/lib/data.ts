@@ -16,8 +16,8 @@ export const siteConfig = {
 export const navLinks = [
   { href: "/#projects", label: "Work" },
   { href: "/#about", label: "About" },
-  { href: "/#resume", label: "Experience" },
   { href: "/#skills", label: "Skills" },
+  { href: "/#resume", label: "Experience" },
   { href: "/#certifications", label: "Certifications" },
 ];
 
@@ -132,4 +132,5 @@ export const certifications = [
     file: "be10x-ai-workshop.pdf",
   },
 ];
+
 

@@ -10,9 +10,9 @@ export default function Hero() {
       <div className="owl-shade" aria-hidden="true" />
       <div className="wrap owl-content">
         <div className="intro">
-          <p className="hero-kicker">AI PRODUCT MANAGEMENT · BUSINESS ANALYSIS</p>
+          <p className="hero-kicker">AI PRODUCT MANAGEMENT · BUSINESS ANALYSIS · PROMPT ENGINEERING</p>
           <h1 id="name">Vikas<br /><span>Shrivastav.</span></h1>
-          <p className="lead">I’m a <strong>Requirement Analyst</strong> with a technical recruitment background, exploring how AI product discovery, prompt engineering and rigorous evaluation can solve meaningful user problems.</p>
+          <p className="lead">I’m a <strong>Requirement Analyst</strong> moving from technical requirements to AI products. My portfolio shows how I turn customer evidence into focused prototypes, define what success looks like, and evaluate AI outputs before trusting them.</p>
           <div className="actions">
             <a className="button solid" href="#projects">Explore my work <ArrowDownRight /></a>
             <DownloadResume />
@@ -28,3 +28,4 @@ export default function Hero() {
     </section>
   );
 }
+

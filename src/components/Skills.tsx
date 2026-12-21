@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Compass, ChartNoAxesCombined, LayoutTemplate, BrainCircuit, ListChecks, Wrench } from "lucide-react";
+import { ArrowUpRight, Compass, ChartNoAxesCombined, LayoutTemplate, BrainCircuit, ListChecks, Wrench, MonitorSmartphone } from "lucide-react";
 import { mutualFunds, urban } from "@/lib/nextleap";
 import { talent } from "@/lib/projects";
 
@@ -9,7 +9,8 @@ const toolkit = [
   { title: "Growth & analytics", Icon: ChartNoAxesCombined, items: ["KPI trees", "Dashboards", "User segmentation", "Funnel analysis", "Cohort retention", "Activation metrics", "In-app nudges", "Success metrics", "Analytical problem solving"] },
   { title: "Design & validation", Icon: LayoutTemplate, items: ["Figma", "Wireframing", "User flows", "AI-assisted prototyping", "Hypothesis formulation", "A/B testing", "Guardrails", "User acceptance testing"] },
   { title: "AI & automation", Icon: BrainCircuit, items: ["Prompt engineering", "Context engineering", "Generative AI", "LLM evaluation", "RAG", "Embeddings", "Source grounding", "Workflow automation", "Human-in-the-loop review"] },
-  { title: "Tools & platforms to explore", Icon: Wrench, items: ["Git", "GitHub", "Cursor", "Jira", "Notion AI", "REST APIs", "Sentence Transformers", "OpenAI CLIP"], learning: true },
+  { title: "Tools used in projects", Icon: MonitorSmartphone, items: ["ChatGPT", "Figma", "Canva", "Google Colab", "GitHub", "Streamlit", "Vercel", "Ollama", "ChromaDB", "Sentence Transformers"] },
+  { title: "Tools & platforms to explore", Icon: Wrench, items: ["Claude", "Git", "Cursor", "Jira", "Notion AI", "REST APIs", "OpenAI CLIP"], learning: true },
 ];
 
 const examples = [
@@ -27,7 +28,7 @@ export default function Skills() {
       <div className="wrap toolkit-inner">
         <div className="toolkit-heading">
           <h2 id="skills-title">My product &amp; AI toolkit<span className="dot">.</span></h2>
-          <p>Areas of practice and study from my work, fellowship and independent learning. Tools under exploration are not claims of professional proficiency.</p>
+          <p>Methods I’ve practiced or studied, platforms used in my projects, and tools I’m still exploring.</p>
         </div>
         <div className="toolkit-grid">
           {toolkit.map(({ title, Icon, items, learning }) => (
