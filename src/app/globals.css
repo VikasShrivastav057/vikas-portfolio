@@ -595,7 +595,7 @@ mark { color: #162421; background: #e4bb75; }
 .credential { padding: 1.15rem; text-decoration: none; }
 .credential .format { color: #e4bb75; }
 .contact {
-  background: linear-gradient(90deg,#0b1d1ce8 30%,#102b25c4 75%),url("/work/night-owl.webp") center 64%/cover no-repeat;
+  background: linear-gradient(90deg,#0b1d1ce8 30%,#102b25c4 75%),url("/work/team-meeting.webp") center 64%/cover no-repeat;
   border-top: 1px solid #486057;
 }
 .contact p, .footer-row, .footer-row .inline-link { color: #dae2d9; }
@@ -605,7 +605,7 @@ footer { background: #091a19; }
 .study { padding-top: 2rem; }
 .study-hero {
   border-radius: 1.25rem; margin-top: 1.2rem; padding: clamp(1.4rem,4vw,3.5rem);
-  background: linear-gradient(90deg,#102926f5 20%,#0c211edb 78%),url("/work/night-owl.webp") right 45%/cover no-repeat;
+  background: linear-gradient(90deg,#102926f5 20%,#0c211edb 78%),url("/work/team-meeting.webp") right 45%/cover no-repeat;
   border: 1px solid #425d51;
 }
 .study-hero .lead { color: #d5e0d8; }
