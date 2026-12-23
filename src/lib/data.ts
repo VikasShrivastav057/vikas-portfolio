@@ -9,7 +9,7 @@ export const siteConfig = {
   linkedin: "https://www.linkedin.com/in/vikas057/",
   github: "https://github.com/VikasShrivastav057",
   location: "Faridabad, Haryana",
-  resumePath: "/vikas-shrivastav-resume.pdf?v=20261223-nextleap",
+  resumePath: "/vikas-shrivastav-resume.pdf?v=20261223-designed",
   resumeFilename: "Vikas-Shrivastav-Resume.pdf",
 };
 
