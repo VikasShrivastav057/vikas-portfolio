@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { certifications } from "@/lib/data";
 import { ArrowUpRight } from "lucide-react";
 
 const facts = [
   { number: "5", label: "AI & product case studies", href: "/#projects", detail: "Independent and fellowship work" },
   { number: "1,500", label: "Public reviews analysed", href: "/projects/urban-company#discovery", detail: "Urban Company discovery study" },
   { number: "66/66", label: "Browser evaluation cases passed", href: "/projects/mf-facts#validation", detail: "MF Facts · published test suite" },
-  { number: "11", label: "Certifications and course records", href: "/#certifications", detail: "Product, AI and business analysis" },
+  { number: String(certifications.length), label: "Certifications and course records", href: "/#certifications", detail: "Product, AI and business analysis" },
 ];
 
 export default function Proof() {

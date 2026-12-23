@@ -77,6 +77,11 @@ export const education = [
 
 export const certifications = [
   {
+    title: "Product Manager Fellowship – Certificate of Completion",
+    issuer: "NextLeap · 23 December 2026",
+    file: "nextleap-product-manager-fellowship-completion.pdf",
+  },
+  {
     title: "AI System Design, LLMs & Prompt Engineering",
     issuer: "NextLeap",
     file: "nextleap-ai-system-design-and-prompt-engineering.pdf",
