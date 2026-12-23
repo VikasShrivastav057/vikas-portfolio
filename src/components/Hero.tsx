@@ -9,7 +9,7 @@ export default function Hero() {
         <div className="intro">
           <p className="hero-kicker">AI PRODUCT MANAGEMENT · BUSINESS ANALYSIS · PROMPT ENGINEERING</p>
           <h1 id="name">Vikas<br /><span>Shrivastav.</span></h1>
-          <p className="lead">I’m a <strong>Requirement Analyst</strong> moving from technical requirements to AI products. My portfolio shows how I turn customer evidence into focused prototypes, define what success looks like, and evaluate AI outputs before trusting them.</p>
+          <p className="lead">I’m a <strong>Requirement Analyst</strong> and NextLeap Product Manager Fellowship <strong>Top Fellow</strong>, moving from technical requirements to AI products. My portfolio shows how I turn customer evidence into focused prototypes, define what success looks like, and evaluate AI outputs before trusting them.</p>
           <div className="actions">
             <a className="button solid" href="#projects">Explore my work <ArrowDownRight /></a>
             <DownloadResume />

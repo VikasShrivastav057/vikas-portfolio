@@ -27,6 +27,7 @@ export default function Resume() {
       </section>
       <section id="certifications" className="wrap section credentials" aria-labelledby="certifications-title">
         <h2 id="certifications-title">Certifications<span className="dot">.</span></h2>
+        <p className="lead"><strong>Top Fellow · NextLeap Product Manager Fellowship</strong></p>
         <ul>
           {certifications.map(certificate => (
             <li key={certificate.file}>
@@ -41,3 +42,4 @@ export default function Resume() {
     </>
   );
 }
+
