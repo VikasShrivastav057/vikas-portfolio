@@ -9,7 +9,7 @@ export const siteConfig = {
   linkedin: "https://www.linkedin.com/in/vikas057/",
   github: "https://github.com/VikasShrivastav057",
   location: "Faridabad, Haryana",
-  resumePath: "/vikas-shrivastav-resume.pdf?v=20261223-designed",
+  resumePath: "/vikas-shrivastav-resume.pdf?v=20261223-bcom",
   resumeFilename: "Vikas-Shrivastav-Resume.pdf",
 };
 
@@ -69,7 +69,7 @@ export const experience = [
 
 export const education = [
   {
-    degree: "Bachelor of Commerce with Computers",
+    degree: "Bachelor of Commerce",
     school: "IGNOU",
     year: "2025",
   },
