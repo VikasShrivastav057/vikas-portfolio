@@ -1,4 +1,4 @@
-import { certifications, education, experience } from "@/lib/data";
+import { certifications, education, experience, siteConfig } from "@/lib/data";
 import { DownloadResume, External } from "./Links";
 
 export default function Resume() {
@@ -28,6 +28,8 @@ export default function Resume() {
       <section id="certifications" className="wrap section credentials" aria-labelledby="certifications-title">
         <h2 id="certifications-title">Certifications<span className="dot">.</span></h2>
         <p className="lead"><strong>Top Fellow · NextLeap Product Manager Fellowship</strong></p>
+        <p>Original fellowship milestones and graduation work, plus supporting PRDs, UX teardowns, wireframes, case studies and AI-assisted documentation.</p>
+        <p><External href={siteConfig.nextleapPortfolio}>View my official NextLeap portfolio</External></p>
         <ul>
           {certifications.map(certificate => (
             <li key={certificate.file}>

@@ -41,7 +41,7 @@ const cases = {
     href: voice.href,
     title: "ChatGPT Voice",
     category: "NextLeap · Mobile UX concept",
-    summary: "I designed a way to spot and undo transcription errors before sending a voice prompt.",
+    summary: "I compared ChatGPT mobile voice with WhatsApp voice notes and Google Voice Search, mapped adoption KPIs and designed a transcript-correction flow.",
     theme: "voice",
     demo: voice.milestones[2].href,
     demoLabel: "View wireframe (PDF)",

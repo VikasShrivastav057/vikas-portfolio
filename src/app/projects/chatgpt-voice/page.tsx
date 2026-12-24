@@ -1,6 +1,7 @@
 import PortfolioStudy, { Flow, Reading, type Chapter } from "@/components/PortfolioStudy";
 import { External } from "@/components/Links";
 import { voice } from "@/lib/nextleap";
+import { siteConfig } from "@/lib/data";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta(voice.href, "ChatGPT Voice · Smart Voice Correction",
@@ -44,5 +45,5 @@ export default function Voice() {
     introduction="When a long prompt contains a single misheard word, how can the speaker fix it without having to read every line again?"
     role="I compared voice habits, chose a user segment, weighed three approaches and sketched the correction flow."
     evidence="Three coursework documents including a wireframe and experiment plan. Adoption and accuracy effects are unmeasured."
-    links={[["View wireframes (PDF)", voice.milestones[2].href], ["User research (PDF)", voice.milestones[1].href]]} chapters={chapters} />;
+    links={[["Original UX teardown (PDF)", voice.milestones[0].href], ["View wireframes (PDF)", voice.milestones[2].href], ["User research (PDF)", voice.milestones[1].href], ["Official NextLeap portfolio", siteConfig.nextleapPortfolio]]} chapters={chapters} />;
 }

@@ -1,4 +1,4 @@
-import { ArrowDownRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowDownRight, Award, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { DownloadResume, External } from "./Links";
 import { siteConfig } from "@/lib/data";
 
@@ -17,6 +17,7 @@ export default function Hero() {
           <nav className="profile-links" aria-label="Professional profiles">
             <External href={siteConfig.linkedin}><Linkedin aria-hidden="true" />LinkedIn</External>
             <External href={siteConfig.github}><Github aria-hidden="true" />GitHub</External>
+            <External href={siteConfig.nextleapPortfolio}><Award aria-hidden="true" />NextLeap portfolio</External>
             <a className="inline-link" href={"mailto:" + siteConfig.email}><Mail aria-hidden="true" /> Email</a>
           </nav>
         </div>

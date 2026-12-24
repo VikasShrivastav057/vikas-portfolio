@@ -21,9 +21,9 @@ export const voice = {
   href: "/projects/chatgpt-voice",
   milestones: [
     {
-      title: "Voice usage in India",
+      title: "ChatGPT Mobile Voice - UX & Competitive Teardown",
       label: "Milestone 1",
-      description: "Compared ChatGPT voice input with WhatsApp voice notes and Google Voice Search. Mapped discovery, adoption and retention in a KPI tree.",
+      description: "Original NextLeap coursework: compared ChatGPT mobile voice UX with WhatsApp voice notes and Google Voice Search in India. Mapped discovery, activation, engagement and retention in a KPI tree.",
       href: "/milestones/voice-tech-landscape.pdf",
     },
     {

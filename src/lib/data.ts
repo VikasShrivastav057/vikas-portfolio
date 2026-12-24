@@ -8,8 +8,9 @@ export const siteConfig = {
   phoneHref: "tel:+919717618564",
   linkedin: "https://www.linkedin.com/in/vikas057/",
   github: "https://github.com/VikasShrivastav057",
+  nextleapPortfolio: "https://nextleap.app/portfolio/vikas-shrivastav",
   location: "Faridabad, Haryana",
-  resumePath: "/vikas-shrivastav-resume.pdf?v=20261223-bcom",
+  resumePath: "/vikas-shrivastav-resume.pdf?v=20261223-nextleap",
   resumeFilename: "Vikas-Shrivastav-Resume.pdf",
 };
 
